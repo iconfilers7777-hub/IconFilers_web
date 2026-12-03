@@ -1,98 +1,61 @@
-<section class="aboutus-section-adv py-5">
-  <div class="container position-relative">
-    <div class="aboutus-bg"></div>
+<!-- Page header: newspaper-style flag, serif title, quote as standfirst -->
+<header class="if-page-header about-header">
+  <div class="container">
+    <p class="about-kicker">Your Trusted Tax Experts</p>
 
-    <div class="row align-items-center gy-5">
-      <!-- LEFT: Image / Visual -->
-      <div class="col-lg-5 d-flex justify-content-center">
-        <div class="aboutus-img-card shadow-lg bg-white rounded-4 position-relative animate-slide">
-          <img
-            src="https://i.pinimg.com/736x/61/cb/d8/61cbd87df5bd2fe0a6f3a87ff9060798.jpg"
-            alt="Icon Tax Team"
-            class="team-img"
-          />
+    <h1 class="if-page-title about-title">
+      About Icon Filers
+    </h1>
 
-          <!-- Floating caption -->
-          <span class="img-caption text-primary fw-semibold px-3 py-1 rounded-4 shadow position-absolute">
-            Your Trusted Tax Experts
-          </span>
+    <blockquote class="about-quote">
+      <p>
+        “Icon Filers is a team of dedicated and experienced professionals committed to delivering
+        quality service to our esteemed clients.”
+      </p>
+    </blockquote>
+  </div>
+</header>
 
-          <!-- Small stats row -->
-          <!-- <div class="aboutus-stats d-flex flex-wrap gap-2 position-absolute">
-            <span class="badge stat-pill">
-              <i class="bi bi-people-fill me-1"></i> 2K+ clients
-            </span>
-            <span class="badge stat-pill">
-              <i class="bi bi-graph-up-arrow me-1"></i> 15+ years experience
-            </span>
-          </div> -->
-        </div>
-      </div>
+<section class="if-section about-section">
+  <div class="container">
+    <!-- Three strengths, set as newspaper columns -->
+    <div class="about-columns">
+      <article class="about-col">
+        <span class="about-col-ico" aria-hidden="true"><app-icon name="globe"></app-icon></span>
+        <h2 class="about-col-title">Smart Icon Reach</h2>
+        <p class="about-col-text about-col-text--lead">
+          We help clients across the globe realize outsourcing benefits and gain a lasting
+          competitive edge with reliable tax and compliance support.
+        </p>
+      </article>
 
-      <!-- RIGHT: Content -->
-      <div class="col-lg-7">
-        <div class="aboutus-content-card bg-white rounded-4 shadow-lg px-4 px-lg-5 py-4 animate-fade">
-          <h2 class="mb-2 fw-bold text-primary">
-            <i class="bi bi-briefcase-fill me-2"></i> About Icon Filers
-          </h2>
+      <article class="about-col">
+        <span class="about-col-ico" aria-hidden="true"><app-icon name="layers"></app-icon></span>
+        <h2 class="about-col-title">Comprehensive Tax Services</h2>
+        <p class="about-col-text">
+          Planning, preparation, filing, ITIN, FBAR, FATCA, W-4, expat &amp; inpat advisory
+          — specialists in both U.S. and India tax systems.
+        </p>
+      </article>
 
-          <p class="lead text-dark mb-3 fst-italic">
-            “Icon Filers is a team of dedicated and experienced professionals committed to delivering
-            quality service to our esteemed clients.”
-          </p>
+      <article class="about-col">
+        <span class="about-col-ico" aria-hidden="true"><app-icon name="seal"></app-icon></span>
+        <h2 class="about-col-title">Scrupulous tax return preparation</h2>
+        <p class="about-col-text">
+          Real-world scenario checks and strict adherence to IRS standards mean your return
+          is prepared with care, accuracy, and complete confidentiality.
+        </p>
+      </article>
+    </div>
 
-          <!-- Two highlight columns -->
-          <div class="row g-3 mb-3">
-            <div class="col-12 col-md-6">
-              <div class="aboutus-highlight p-3 rounded-3 h-100">
-                <div class="d-flex align-items-start mb-1">
-                  <i class="bi bi-lightbulb-fill me-2 text-warning fs-5"></i>
-                  <div class="fw-semibold">Smart Icon Reach</div>
-                </div>
-                <small class="text-muted">
-                  We help clients across the globe realize outsourcing benefits and gain a lasting
-                  competitive edge with reliable tax and compliance support.
-                </small>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-              <div class="aboutus-highlight p-3 rounded-3 h-100">
-                <div class="d-flex align-items-start mb-1">
-                  <i class="bi bi-card-checklist me-2 text-info fs-5"></i>
-                  <div class="fw-semibold">Comprehensive Tax Services</div>
-                </div>
-                <small class="text-muted">
-                  Planning, preparation, filing, ITIN, FBAR, FATCA, W-4, expat &amp; inpat advisory
-                  — specialists in both U.S. and India tax systems.
-                </small>
-              </div>
-            </div>
-          </div>
-
-          <!-- Trust / quality line -->
-          <div class="aboutus-detail d-flex align-items-start gap-2">
-            <i class="bi bi-award-fill text-success fs-5 mt-1"></i>
-            <div>
-              <span class="fw-semibold d-block">Scrupulous tax return preparation</span>
-              <span class="text-muted">
-                Real-world scenario checks and strict adherence to IRS standards mean your return
-                is prepared with care, accuracy, and complete confidentiality.
-              </span>
-            </div>
-          </div>
-
-          <!-- CTA -->
-          <div class="mt-4 d-flex flex-wrap align-items-center gap-2">
-            <a routerLink="/contact-us" class="btn btn-primary px-4 py-2 rounded-pill glow-btn">
-              Contact Our Team
-            </a>
-            <span class="text-primary fw-bold slide-in-cta">
-              Partner with us for stress-free tax expertise.
-            </span>
-          </div>
-        </div>
-      </div>
+    <!-- CTA: framed notice -->
+    <div class="about-cta">
+      <p class="about-cta-note">
+        Partner with us for stress-free tax expertise.
+      </p>
+      <a routerLink="/contact-us" class="btn btn-primary btn-lg about-cta-btn">
+        Contact Our Team
+      </a>
     </div>
   </div>
 </section>

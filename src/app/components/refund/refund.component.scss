@@ -1,99 +1,184 @@
-.refund-section {
-  background: linear-gradient(120deg, #eaf4fe 70%, #f8fafb 100%);
-  min-height: 660px;
+/* Refund status & payments */
+
+/* ---------- Quick actions ---------- */
+.refund-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--if-brand-900);
+  border-bottom: 1px solid var(--if-border);
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
 }
-.refund-header img { margin-bottom: 10px; }
-.refund-header h2 { font-size: 2rem; }
+
 .refund-act-card {
-  background: #f5fafe;
-  border: none;
-  border-radius: 16px;
-  transition: box-shadow 0.17s, background 0.19s;
-  min-height: 120px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--if-white);
+  border-left: 1px solid var(--if-border);
+  text-decoration: none;
+  color: var(--if-text);
+  transition: background-color var(--if-dur) var(--if-ease);
+
+  &:first-child {
+    border-left: 0;
+  }
+
+  &:hover {
+    background: var(--if-paper-warm);
+    color: var(--if-text);
+  }
 }
-.refund-act-card:hover {
-  background: #eaf4ff;
-  box-shadow: 0 6px 28px #0d6efd1c;
-  transform: translateY(-2px) scale(1.025);
+
+.refund-act-ico {
+  font-size: var(--if-fs-2xl);
+  color: var(--if-gold-ink);
+  --ico-stroke: 1.35;
 }
+
+.refund-act-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.refund-act-title {
+  font-family: var(--if-serif);
+  font-size: var(--if-fs-lg);
+  font-weight: var(--if-display-weight);
+  color: var(--if-brand-900);
+  line-height: 1.3;
+}
+
+.refund-act-sub {
+  font-size: var(--if-fs-sm);
+  color: var(--if-text-muted);
+  line-height: 1.5;
+}
+
+.refund-act-ext {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: var(--if-text-muted);
+  font-size: var(--if-fs-md);
+  transition: color var(--if-dur) var(--if-ease);
+}
+
+.refund-act-card:hover .refund-act-ext {
+  color: var(--if-gold-ink);
+}
+
+/* ---------- State directory ---------- */
 .refund-directory {
-  margin-top: 32px;
-  border-radius: 18px;
-  overflow: hidden;
+  background: var(--if-white);
+  border-top: 1px solid var(--if-brand-900);
 }
+
 .directory-header {
-  background: #f7fafd;
-  border-bottom: 1px solid #e3eaf7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--if-border);
 }
-.refund-search {
-  width: 100%;
-  max-width: 320px;
-  margin-top: 8px;
-  display: inline-block;
+
+.directory-title {
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
+  margin: 0;
 }
+
+.directory-search {
+  position: relative;
+  flex: 0 1 320px;
+
+  .search-ico {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--if-text-muted);
+    font-size: var(--if-fs-md);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .form-control {
+    padding-left: 2.4rem;
+  }
+}
+
 .states-list {
-  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
 .refund-state-box {
-  border: 1.5px solid #e9f0fb;
-  border-radius: 15px;
-  background: #f9fbff;
-  transition: box-shadow 0.15s, border-color 0.16s, background 0.19s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem 1.15rem 0;
+  border-bottom: 1px solid var(--if-border);
 }
-.refund-state-box:hover {
-  background: #eaf8fa;
-  box-shadow: 0 2px 16px #0d6efd10;
-  border-color: #99d7ee;
-}
-.badge.bg-primary-light{background:#e6f2fd;color:#256bfa;}
-.badge.bg-success-subtle{background:#e2fadb;color: #21984b;}
-@media(max-width:991px) {
-  .refund-act-card { min-height: 80px; }
-  .refund-directory { margin-top: 18px; }
-}
-.refund-directory {
-  margin-top: 32px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #fff;
-}
-.directory-header {
-  background: #f7fafd;
-  border-bottom: 1px solid #e3eaf7;
-}
-.refund-search {
-  width: 100%;
-  max-width: 320px;
-  margin-top: 8px;
-  display: inline-block;
-}
-.states-list { background: #fff; }
-.refund-state-box {
-  border: 1.5px solid #e9f0fb;
-  border-radius: 15px;
-  background: #f9fbff;
-  transition: box-shadow 0.15s, border-color 0.16s, background 0.19s;
-  font-size: 1.07em;
-}
-.refund-state-box:hover {
-  background: #eaf8fa;
-  box-shadow: 0 2px 16px #0d6efd10;
-  border-color: #99d7ee;
-}
-.taxfree-box {
-  background: linear-gradient(90deg,#e9ffe7 50%,#f9fbff 100%) !important;
-  border: 1.5px solid #8ee1a2 !important;
-}
-.badge.bg-success-subtle {
-  background: #e2fadb;
-  color: #21984b;
-}
-.state-link {
-  text-decoration: underline;
+
+.state-name {
   font-weight: 600;
-  font-size: 1em;
+  color: var(--if-brand-900);
 }
-@media(max-width:991px) {
-  .refund-directory { margin-top: 16px; }
-  .refund-state-box { font-size: 1em;}
+
+.state-link {
+  display: inline-block;
+  padding-block: 0.2rem;
+  font-size: var(--if-fs-sm);
+  font-weight: 600;
+  color: var(--if-brand-600);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--if-brand-900);
+    text-decoration: underline;
+  }
+}
+
+.taxfree-box {
+  background: transparent;
+}
+
+.taxfree-badge {
+  font-size: var(--if-fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--if-radius-sm);
+  background: var(--if-success-bg);
+  color: var(--if-success);
+}
+
+@media (max-width: 1199.98px) {
+  .refund-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .states-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .refund-actions,
+  .states-list {
+    grid-template-columns: 1fr;
+  }
+
+  .directory-search {
+    flex-basis: 100%;
+  }
 }

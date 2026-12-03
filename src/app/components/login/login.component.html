@@ -5,11 +5,11 @@
         <div class="login-card-login-screen shadow-lg rounded-4 px-4 py-5 position-relative">
           <!-- Decorative floating icons -->
           <div class="login-top-icon">
-            <i class="bi bi-shield-lock-fill fs-1 text-primary"></i>
+            <img class="auth-mark" src="assets/brand/iconfilers-mark.png" alt="ICON FILERS" width="72" height="72" decoding="async">
           </div>
 
           <div class="text-center mb-4">
-            <h2 class="fw-bold mb-1 text-gradient-login">Welcome Back</h2>
+            <h1 class="fw-bold mb-1 text-gradient-login">Welcome Back</h1>
             <div class="small text-muted">Sign in to your secure tax account</div>
           </div>
 
@@ -45,7 +45,7 @@
     tabindex="0"
     aria-label="Toggle password visibility"
   >
-    <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+    <app-icon [name]="showPassword ? 'eye-off' : 'eye'"></app-icon>
   </span>
 
   <div
@@ -72,7 +72,7 @@
 
             </div>
 
-            <button type="submit" class="btn btn-gradient-login px-4 py-2 w-100 rounded-pill mb-2" [disabled]="loading">
+            <button type="submit" class="btn btn-gradient-login px-4 py-2 w-100 mb-2" [disabled]="loading">
               <ng-container *ngIf="!loading">
                 <i class="bi bi-door-open me-2"></i> Sign In
               </ng-container>
@@ -107,7 +107,7 @@
   </div>
 
   <!-- TOAST (in-component) -->
-  <div class="position-fixed top-0 end-0 p-3" style="z-index: 20000;">
+  <div class="if-toast-region" role="status" aria-live="polite" aria-atomic="true">
     <div *ngIf="toastVisible" class="app-toast toast-slide" [ngClass]="toastType === 'success' ? 'toast-success' : 'toast-error'">
       <div class="toast-content">
         <strong *ngIf="toastType === 'success'">Success</strong>
@@ -120,16 +120,16 @@
   <!-- 🔐 FORGOT PASSWORD MODAL -->
 <div class="modal-backdrop-custom" *ngIf="showForgotModal"></div>
 
-<div class="modal fade show d-block" *ngIf="showForgotModal">
+<div class="modal fade show d-block" *ngIf="showForgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle" (keydown.escape)="closeForgotPassword()">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content rounded-4 shadow-lg">
 
       <div class="modal-header border-0">
-        <h5 class="modal-title fw-bold">
-          <i class="bi bi-shield-lock-fill me-2 text-primary"></i>
+        <h2 class="modal-title fw-bold h5" id="forgotTitle">
+          <app-icon name="lock" class="modal-ico"></app-icon>
           Reset Password
-        </h5>
-        <button type="button" class="btn-close" (click)="closeForgotPassword()"></button>
+        </h2>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeForgotPassword()"></button>
       </div>
 
       <div class="modal-body px-4">
@@ -157,7 +157,7 @@
             <label>New Password</label>
 
             <span class="password-toggle" (click)="showForgotPassword = !showForgotPassword">
-              <i class="bi" [ngClass]="showForgotPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+              <app-icon [name]="showForgotPassword ? 'eye-off' : 'eye'"></app-icon>
             </span>
           </div>
 
@@ -172,7 +172,7 @@
             <label>Confirm Password</label>
 
             <span class="password-toggle" (click)="showForgotConfirm = !showForgotConfirm">
-              <i class="bi" [ngClass]="showForgotConfirm ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+              <app-icon [name]="showForgotConfirm ? 'eye-off' : 'eye'"></app-icon>
             </span>
           </div>
 
@@ -185,11 +185,11 @@
       </div>
 
       <div class="modal-footer border-0 px-4 pb-4">
-        <button class="btn btn-secondary rounded-pill px-3" (click)="closeForgotPassword()">
+        <button class="btn btn-secondary px-3" (click)="closeForgotPassword()">
           Cancel
         </button>
         <button
-          class="btn btn-gradient-login rounded-pill px-4"
+          class="btn btn-gradient-login px-4"
           [disabled]="forgotForm.invalid || passwordMismatch || forgotLoading"
           (click)="submitForgotPassword()"
         >

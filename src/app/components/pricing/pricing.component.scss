@@ -1,60 +1,149 @@
-.pricing-section {
-  background: linear-gradient(120deg, #f0faff 72%, #eef5fd 100%);
-  border-radius: 32px;
-  box-shadow: 0 4px 32px #18315317;
-}
-.pricing-header h2 {
-  font-size: 2.3rem;
-  letter-spacing: .01em;
-}
-.pricing-table {
-  background: #fff;
-  border-radius: 18px;
-  overflow: hidden;
-  font-size: 1.07em;
-  box-shadow: 0 4px 18px #256bfa15;
-  transition: box-shadow .18s;
-}
-.pricing-table tbody tr {
-  border-bottom: 1.5px solid #eef4fe;
-  transition: background .14s;
-}
-.pricing-table tbody tr:hover {
-  background: #e7f7ff;
-}
-.pricing-table th, .pricing-table td {
-  padding-top: 16px;
-  padding-bottom: 16px;
-  border: none;
-}
-.free-row {
-  background: #e7ffea !important;
-  color: #2ea272 !important;
-  font-size: 1.05em;
-  animation: freeGlow 2.7s infinite alternate;
-}
-@keyframes freeGlow {
-  0%{ box-shadow: 0 0 0 #2ea27222;}
-  50%{ box-shadow: 0 0 34px #93e39a88;}
-  100%{ box-shadow: 0 0 0 #2ea27222;}
+/* Pricing */
+
+/* ---------- Fee schedule ---------- */
+.pricing-table-wrap {
+  border-top: 1px solid var(--if-brand-900);
 }
 
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--if-fs-ui);
+
+  th,
+  td {
+    padding: 1.15rem 0.25rem;
+    vertical-align: middle;
+  }
+
+  thead th {
+    font-size: var(--if-fs-2xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--if-gold-ink);
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--if-border);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--if-border);
+    transition: background-color var(--if-dur) var(--if-ease);
+  }
+
+  tbody tr:hover {
+    background: var(--if-bg-alt);
+  }
+
+  td {
+    color: var(--if-brand-900);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .fee-col {
+    text-align: right;
+    white-space: nowrap;
+    width: 1%;
+    padding-left: 2rem;
+  }
+
+  td.fee-col {
+    font-family: var(--if-serif);
+    font-size: var(--if-fs-xl);
+    font-weight: var(--if-display-weight);
+    letter-spacing: var(--if-display-tracking);
+    color: var(--if-brand-900);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+.free-row {
+  background: var(--if-gold-soft);
+
+  td {
+    font-weight: 600 !important;
+    padding-left: 1rem !important;
+  }
+
+  td.fee-col {
+    font-family: var(--if-font) !important;
+    color: var(--if-success) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.14em !important;
+    font-size: var(--if-fs-xs) !important;
+    font-weight: 700 !important;
+    padding-right: 1rem !important;
+  }
+
+  &:hover {
+    background: var(--if-gold-soft) !important;
+  }
+}
+
+.free-ico {
+  font-size: var(--if-fs-lead);
+  color: var(--if-gold-ink);
+  margin-right: 0.5rem;
+  vertical-align: -0.2em;
+}
+
+/* ---------- Footer ---------- */
 .pricing-footer {
-  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 1.75rem 2rem;
+  background: var(--if-bg-alt);
+  border: 1px solid var(--if-border);
+  border-radius: var(--if-radius);
 }
-.pricing-footer .btn-outline-primary {
-  border-width: 2px;
-  font-size: 1.11em;
-  letter-spacing: .02em;
-  transition: box-shadow .19s, border-color .18s;
+
+.pricing-footer-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--if-serif);
+  font-size: var(--if-fs-lg);
+  color: var(--if-brand-900);
+
+  app-icon {
+    color: var(--if-gold-light);
+    font-size: var(--if-fs-lg);
+  }
 }
-.pricing-footer .btn-outline-primary:hover {
-  box-shadow: 0 2px 16px #256bfa26;
-  border-color: #256bfa;
-  background: #eaf4fe;
+
+.pricing-footer .btn {
+  --bs-btn-color: var(--if-white);
+  --bs-btn-bg: var(--if-brand-900);
+  --bs-btn-border-color: var(--if-brand-900);
+  --bs-btn-hover-color: var(--if-white);
+  --bs-btn-hover-bg: var(--if-brand-950);
+  --bs-btn-hover-border-color: var(--if-brand-950);
 }
-@media (max-width:991px){
-  .pricing-section { border-radius: 12px; padding-left:0; padding-right:0;}
-  .pricing-header h2 { font-size: 1.47em;}
-  .pricing-table { font-size: 1em;}
+
+@media (max-width: 575.98px) {
+  .pricing-table {
+    font-size: var(--if-fs-sm);
+
+    td.fee-col {
+      font-size: var(--if-fs-lead);
+    }
+
+    .fee-col {
+      padding-left: 1rem;
+    }
+  }
+
+  .pricing-footer {
+    padding: 1.5rem;
+  }
+
+  .pricing-footer .btn {
+    width: 100%;
+  }
 }

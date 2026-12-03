@@ -4,7 +4,7 @@
 
   <div class="container position-relative">
      <!-- 🔔 Toast Wrapper (fixed top-right) -->
-<div class="toast-wrapper position-fixed top-24 end-0 p-3" style="z-index: 1080;margin-top: 30px;">
+<div class="toast-wrapper if-toast-region" aria-live="assertive" aria-atomic="true">
   <div class="toast-container">
 
     <!-- ✅ SUCCESS TOAST -->
@@ -54,10 +54,10 @@
       <div class="col-md-8 col-lg-6">
         <div class="signup-card shadow-lg rounded-4 px-4 py-5 position-relative">
           <div class="signup-top-icon">
-            <i class="bi bi-person-plus-fill fs-2 text-gradient-signup"></i>
+            <img class="auth-mark" src="assets/brand/iconfilers-mark.png" alt="ICON FILERS" width="72" height="72" decoding="async">
           </div>
           <div class="text-center mb-4">
-            <h2 class="fw-bold mb-1 text-gradient-signup">Create Account</h2>
+            <h1 class="fw-bold mb-1 text-gradient-signup">Create Account</h1>
             <div class="small text-muted">Welcome to effortless, secure tax services.</div>
           </div>
 
@@ -172,10 +172,7 @@
       tabindex="0"
       aria-label="Toggle password visibility"
     >
-      <i
-        class="bi"
-        [ngClass]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"
-      ></i>
+      <app-icon [name]="showPassword ? 'eye-off' : 'eye'"></app-icon>
     </span>
   </div>
 
@@ -276,7 +273,7 @@
             <!-- SUBMIT BUTTON -->
             <button
               type="submit"
-              class="btn btn-gradient-signup px-4 py-2 w-100 rounded-pill mb-2"
+              class="btn btn-gradient-signup px-4 py-2 w-100 mb-2"
               [disabled]="signupForm.invalid || isSubmitting"
             >
               <i class="bi bi-person-plus me-2"></i>

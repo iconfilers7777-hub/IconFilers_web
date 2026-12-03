@@ -39,6 +39,7 @@ import { W7EINAssistanceComponent } from './components/services-tax/ITIN & W-7 S
 import { CertifiedAcceptanceAgentComponent } from './components/services-tax/ITIN & W-7 Services/certified-acceptance-agent/certified-acceptance-agent.component';
 import { LLCCorporationFormationComponent } from './components/services-tax/Company-Formation-Compliance/llc-corporation-formation/llc-corporation-formation.component';
 import { RegisteredAgentAnnualReportingComponent } from './components/services-tax/Company-Formation-Compliance/registered-agent-annual-reporting/registered-agent-annual-reporting.component';
+import { IconComponent } from './shared/icon/icon.component';
 import { EINStateRegistrationsComponent } from './components/services-tax/Company-Formation-Compliance/ein-state-registrations/ein-state-registrations.component';
 
 @NgModule({
@@ -78,6 +79,7 @@ import { EINStateRegistrationsComponent } from './components/services-tax/Compan
     LLCCorporationFormationComponent,
     RegisteredAgentAnnualReportingComponent,
     EINStateRegistrationsComponent,
+    IconComponent,
   ],
   imports: [
     BrowserModule,

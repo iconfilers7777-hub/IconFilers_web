@@ -1,87 +1,80 @@
 <!-- REFUND ESTIMATION / FREE ESTIMATE CTA -->
-<section class="refund-estimation-section py-5">
+<header class="if-page-header refund-hero">
   <div class="container">
-    <!-- Header Block -->
-    <div class="row align-items-center g-4 mb-4">
+    <div class="row align-items-center gy-5 gx-lg-5">
       <div class="col-lg-7">
-        <p class="refund-kicker mb-2">Free Refund Estimation</p>
-        <h2 class="section-title refund-title text-lg-start mb-3">
+        <p class="if-eyebrow">Free Refund Estimation</p>
+        <h1 class="if-page-title">
           Get a free estimate before you decide to file
-        </h2>
-        <p class="lead text-dark mb-3">
+        </h1>
+        <p class="refund-lead">
           Share your tax details once and our team will estimate your refund
           <strong>within 24 hours</strong>. No calculator, no login, no upfront fees.
         </p>
-        <ul class="refund-hints mb-3">
+        <ul class="if-checklist refund-hints">
           <li>100% free refund estimation</li>
           <li>Pay and file your tax return securely and hassle-free. Your estimation is always free.</li>
           <li>Perfect for individuals, families, and small business owners</li>
         </ul>
 
-        <div class="d-flex flex-wrap gap-2 mt-2">
-          <a routerLink="/contact-us" class="btn btn-primary btn-lg refund-cta-btn">
-            <i class="bi bi-whatsapp me-2"></i> Contact us for free estimate
+        <div class="refund-cta">
+          <a routerLink="/contact-us" class="btn btn-primary btn-lg">
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i> Contact us for free estimate
           </a>
-          <span class="small text-muted align-self-center">
+          <span class="refund-cta-note">
             Or send your documents securely and we’ll handle the rest.
           </span>
         </div>
       </div>
 
-      <div class="col-lg-5 text-center">
-        <img
-          src="https://i.pinimg.com/1200x/a5/48/f6/a548f65fdaee05444303f3382281e60f.jpg"
-          alt="Refund Estimate Illustration"
-          class="refund-illustration"
-        />
+      <div class="col-lg-5">
+        <figure class="refund-figure">
+          <img
+            src="https://i.pinimg.com/1200x/a5/48/f6/a548f65fdaee05444303f3382281e60f.jpg"
+            alt="Refund Estimate Illustration"
+            class="refund-illustration"
+          />
+        </figure>
       </div>
     </div>
+  </div>
+</header>
 
-    <!-- How it works -->
-    <div class="row justify-content-center mt-3">
-      <div class="col-lg-10">
-        <div class="faq-card px-md-4 py-md-4 p-3 rounded-4 bg-white">
-          <h6 class="fw-bold mb-3 text-gradient-refund d-flex align-items-center">
-            <i class="bi bi-arrow-repeat me-2"></i>
-            How our free refund estimation works
-          </h6>
-          <div class="row g-3">
-            <div class="col-md-4">
-              <div class="refund-step">
-                <div class="refund-step-number">1</div>
-                <h6 class="mb-1">Share your details</h6>
-                <p class="mb-0 small text-muted">
-                  Send us your basic income, deductions, and previous tax info.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="refund-step">
-                <div class="refund-step-number">2</div>
-                <h6 class="mb-1">We estimate your refund</h6>
-                <p class="mb-0 small text-muted">
-                  Our tax experts prepare an approximate refund estimate for you.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="refund-step">
-                <div class="refund-step-number">3</div>
-                <h6 class="mb-1">You choose to file</h6>
-                <p class="mb-0 small text-muted">
-                  If you proceed with filing through us, Once you pay, we file your taxes instantly — no delays.
-                </p>
-              </div>
-            </div>
-          </div>
+<!-- How it works -->
+<section class="if-section refund-steps-section" aria-labelledby="refund-steps-title">
+  <div class="container">
+    <h2 id="refund-steps-title" class="refund-steps-title">
+      How our free refund estimation works
+    </h2>
 
-          <div class="small text-muted mt-3">
-            Prefer talking to someone?
-            <a routerLink="/contact-us" class="glow-cta-link">Contact our tax team</a>
-            and we’ll walk you through the process.
-          </div>
-        </div>
-      </div>
-    </div>
+    <ol class="refund-steps">
+      <li class="refund-step">
+        <span class="refund-step-number" aria-hidden="true">1</span>
+        <h3 class="refund-step-title">Share your details</h3>
+        <p class="refund-step-text">
+          Send us your basic income, deductions, and previous tax info.
+        </p>
+      </li>
+      <li class="refund-step">
+        <span class="refund-step-number" aria-hidden="true">2</span>
+        <h3 class="refund-step-title">We estimate your refund</h3>
+        <p class="refund-step-text">
+          Our tax experts prepare an approximate refund estimate for you.
+        </p>
+      </li>
+      <li class="refund-step">
+        <span class="refund-step-number" aria-hidden="true">3</span>
+        <h3 class="refund-step-title">You choose to file</h3>
+        <p class="refund-step-text">
+          If you proceed with filing through us, Once you pay, we file your taxes instantly — no delays.
+        </p>
+      </li>
+    </ol>
+
+    <p class="refund-help">
+      Prefer talking to someone?
+      <a routerLink="/contact-us" class="refund-help-link">Contact our tax team</a>
+      and we’ll walk you through the process.
+    </p>
   </div>
 </section>

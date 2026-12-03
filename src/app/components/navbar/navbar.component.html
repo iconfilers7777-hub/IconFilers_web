@@ -1,152 +1,174 @@
-<!-- Top compact contact row -->
-<div class="top-contact-row-modern d-none d-md-flex align-items-center justify-content-end px-3 py-1">
-  <a class="contact-link-modern me-3" href="mailto:contact@iconfilers.com" title="Email">
-    <span class="contact-ico"><i class="bi bi-envelope-fill"></i></span>
-    contact@iconfilers.com
-  </a>
-  <span class="contact-sep"></span>
-  <a class="contact-link-modern ms-3" href="tel:+14704801881" title="Phone">
-    <span class="contact-ico"><i class="bi bi-telephone-fill"></i></span>
-    +1 404-424-4602
-  </a>
+<!-- Utility bar: contact details -->
+<div class="utility-bar">
+  <div class="container-xl utility-inner">
+    <a class="utility-link" href="mailto:contact@iconfilers.com" title="Email">
+      <app-icon name="mail"></app-icon>
+      contact@iconfilers.com
+    </a>
+    <span class="utility-sep" aria-hidden="true"></span>
+    <a class="utility-link" href="tel:+14704801881" title="Phone">
+      <app-icon name="phone"></app-icon>
+      +1 404-424-4602
+    </a>
+    <span class="utility-sep" aria-hidden="true"></span>
+    <a class="utility-link" href="tel:+14085805788" title="Phone">
+      <app-icon name="phone"></app-icon>
+      +1 408-580-5788
+    </a>
+  </div>
 </div>
 
-<!-- Main navbar -->
-<nav class="app-navbar" [class.scrolled]="isScrolled" role="navigation" aria-label="Main navigation">
-  <div class="nav-inner container-fluid d-flex align-items-center justify-content-between">
-    
-    <!-- Brand / Logo (TEXT ONLY) -->
-    <div class="brand" routerLink="/home" (click)="gotoAndClose('/home')">
-      <span class="brand-name">ICON FILERS</span>
+<!-- Main navigation -->
+<header class="site-header" [class.scrolled]="isScrolled" [class.menu-open]="!isCollapsed">
+  <nav class="container-xl nav-inner" role="navigation" aria-label="Main navigation">
+
+    <!-- Masthead contacts (desktop only; the utility bar carries them on tablet) -->
+    <div class="masthead-contact" aria-label="Contact details" role="group">
+      <a class="masthead-link" href="mailto:contact@iconfilers.com">
+        <app-icon name="mail"></app-icon>
+        contact@iconfilers.com
+      </a>
+      <span class="masthead-phones">
+        <a class="masthead-link" href="tel:+14704801881">
+          <app-icon name="phone"></app-icon>
+          +1 404-424-4602
+        </a>
+        <a class="masthead-link" href="tel:+14085805788">+1 408-580-5788</a>
+      </span>
     </div>
 
-    <!-- Mobile Toggle -->
+    <!-- Brand -->
+    <a class="brand" routerLink="/home" (click)="gotoAndClose('/home')" aria-label="ICON FILERS home">
+      <picture>
+        <source srcset="assets/brand/iconfilers-logo.webp" type="image/webp">
+        <img class="brand-logo" src="assets/brand/iconfilers-logo.png" alt="" width="960" height="251" decoding="async" fetchpriority="high">
+      </picture>
+      <span class="visually-hidden">ICON FILERS</span>
+    </a>
+
+    <!-- Mobile toggle -->
     <button
+      type="button"
       class="toggle-btn d-lg-none"
       [attr.aria-expanded]="!isCollapsed"
+      aria-controls="primary-menu"
       (click)="toggleCollapse()"
       aria-label="Toggle menu"
     >
-      <i class="bi bi-list fs-3"></i>
+      <span class="toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
 
-    <!-- Nav Links + Right Auth Buttons -->
-    <div class="nav-links d-flex align-items-center" [class.open]="!isCollapsed">
-      <!-- Center menu -->
-      <ul class="links-left d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-center">
+    <!-- Links + auth -->
+    <div id="primary-menu" class="nav-panel" [class.open]="!isCollapsed">
+      <ul class="nav-list">
         <li>
-          <a routerLink="/home" (click)="gotoAndClose('/home')" class="nav-link">HOME</a>
+          <a routerLink="/home" routerLinkActive="is-active" (click)="gotoAndClose('/home')" class="nav-item-link">Home</a>
         </li>
         <li>
-          <a routerLink="/about-us" (click)="gotoAndClose('/about-us')" class="nav-link">ABOUT US</a>
+          <a routerLink="/about-us" routerLinkActive="is-active" (click)="gotoAndClose('/about-us')" class="nav-item-link">About us</a>
         </li>
 
-        <!-- ============= SERVICES DROPDOWN (MEGA MENU) ============= -->
-        <li class="dropdown" tabindex="0" [class.open]="servicesOpen">
-          <a
-            class="drop-toggle nav-link"
+        <!-- Services (mega menu) -->
+        <li
+          class="has-mega"
+          [class.open]="servicesOpen"
+          [class.hover-off]="hoverSuppressed"
+          (mouseleave)="hoverSuppressed = false"
+        >
+          <button
+            type="button"
+            class="nav-item-link mega-toggle"
             (click)="servicesOpen = !servicesOpen"
-            role="button"
             aria-haspopup="true"
             [attr.aria-expanded]="servicesOpen"
+            aria-controls="services-mega"
           >
-            SERVICES <i class="bi bi-caret-down-fill ms-1"></i>
-          </a>
-          <ul class="dropdown-menu services-mega shadow" [class.show]="servicesOpen">
-            <li>
-              <div class="services-mega-grid">
-                <!-- Column 1: Tax Preparation & Filing -->
-                <div class="services-mega-col">
-                  <div class="header">Tax Preparation &amp; Filing</div>
-                  <a class="dropdown-item" (click)="gotoAndClose('/individual-tax-returns')">
-                    Individual Tax Returns (1040 / 1040NR)
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/business-tax-returns')">
-                    Business Tax Returns (1120 / 1065)
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/international-tax-returns')">
-                    International Tax Returns
-                  </a>
-                </div>
+            Services <app-icon name="chevron-down" class="mega-caret"></app-icon>
+          </button>
 
-                <!-- Column 2: ITIN / W-7 -->
-                <div class="services-mega-col">
-                  <div class="header">ITIN &amp; W-7 Services</div>
-                  <a class="dropdown-item" (click)="gotoAndClose('/W7-ITIN-Application')">
-                    W7 &amp; ITIN Application
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/certified-acceptance-agent')">
-                    Certified Acceptance Agent (CAA)
-                  </a>
-                </div>
-
-                <!-- Column 3: Tax Advisory -->
-                <div class="services-mega-col">
-                  <div class="header">Tax Advisory</div>
-                  <a class="dropdown-item" (click)="gotoAndClose('/personal-tax-planning')">
-                    Personal Tax Planning
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/business-entity-tax-planning')">
-                    Business &amp; Entity Tax Planning
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/general-advisory')">
-                    General Advisory
-                  </a>
-                </div>
-
-                <!-- Column 4: Company Formation -->
-                <div class="services-mega-col">
-                  <div class="header">Company Formation &amp; Compliance</div>
-                  <a class="dropdown-item" (click)="gotoAndClose('/llc-corporation-formation')">
-                    LLC / Corporation Formation
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/registered-agent-annual-reporting')">
-                    Registered Agent &amp; Annual Reporting
-                  </a>
-                  <a class="dropdown-item" (click)="gotoAndClose('/ein-state-registrations')">
-                    EIN &amp; State Registrations
-                  </a>
-                </div>
+          <div id="services-mega" class="mega-panel" [class.show]="servicesOpen">
+            <div class="mega-grid">
+              <!-- Column 1: Tax Preparation & Filing -->
+              <div class="mega-col">
+                <div class="mega-heading">Tax Preparation &amp; Filing</div>
+                <a class="mega-link" routerLink="/individual-tax-returns" (click)="selectService('/individual-tax-returns')">
+                  Individual Tax Returns (1040 / 1040NR)
+                </a>
+                <a class="mega-link" routerLink="/business-tax-returns" (click)="selectService('/business-tax-returns')">
+                  Business Tax Returns (1120 / 1065)
+                </a>
+                <a class="mega-link" routerLink="/international-tax-returns" (click)="selectService('/international-tax-returns')">
+                  International Tax Returns
+                </a>
               </div>
-            </li>
-          </ul>
+
+              <!-- Column 2: ITIN / W-7 -->
+              <div class="mega-col">
+                <div class="mega-heading">ITIN &amp; W-7 Services</div>
+                <a class="mega-link" routerLink="/W7-ITIN-Application" (click)="selectService('/W7-ITIN-Application')">
+                  W7 &amp; ITIN Application
+                </a>
+                <a class="mega-link" routerLink="/certified-acceptance-agent" (click)="selectService('/certified-acceptance-agent')">
+                  Certified Acceptance Agent (CAA)
+                </a>
+              </div>
+
+              <!-- Column 3: Tax Advisory -->
+              <div class="mega-col">
+                <div class="mega-heading">Tax Advisory</div>
+                <a class="mega-link" routerLink="/personal-tax-planning" (click)="selectService('/personal-tax-planning')">
+                  Personal Tax Planning
+                </a>
+                <a class="mega-link" routerLink="/business-entity-tax-planning" (click)="selectService('/business-entity-tax-planning')">
+                  Business &amp; Entity Tax Planning
+                </a>
+                <a class="mega-link" routerLink="/general-advisory" (click)="selectService('/general-advisory')">
+                  General Advisory
+                </a>
+              </div>
+
+              <!-- Column 4: Company Formation -->
+              <div class="mega-col">
+                <div class="mega-heading">Company Formation &amp; Compliance</div>
+                <a class="mega-link" routerLink="/llc-corporation-formation" (click)="selectService('/llc-corporation-formation')">
+                  LLC / Corporation Formation
+                </a>
+                <a class="mega-link" routerLink="/registered-agent-annual-reporting" (click)="selectService('/registered-agent-annual-reporting')">
+                  Registered Agent &amp; Annual Reporting
+                </a>
+                <a class="mega-link" routerLink="/ein-state-registrations" (click)="selectService('/ein-state-registrations')">
+                  EIN &amp; State Registrations
+                </a>
+              </div>
+            </div>
+          </div>
         </li>
-        <!-- ============================================================= -->
 
         <li>
-          <a routerLink="/pricing" (click)="gotoAndClose('/pricing')" class="nav-link">PRICING</a>
+          <a routerLink="/pricing" routerLinkActive="is-active" (click)="gotoAndClose('/pricing')" class="nav-item-link">Pricing</a>
         </li>
         <li>
-          <a routerLink="/contact-us" (click)="gotoAndClose('/contact-us')" class="nav-link">CONTACT US</a>
+          <a routerLink="/contact-us" routerLinkActive="is-active" (click)="gotoAndClose('/contact-us')" class="nav-item-link">Contact us</a>
         </li>
         <li>
-          <a routerLink="/refund-estimate" (click)="gotoAndClose('/refund-estimate')" class="nav-link">
-            REFUND ESTIMATION
+          <a routerLink="/refund-estimate" routerLinkActive="is-active" (click)="gotoAndClose('/refund-estimate')" class="nav-item-link">
+            Refund estimation
           </a>
         </li>
       </ul>
 
-      <!-- Right side auth buttons -->
-       <div style="margin-left: 50px;">
-  <div class="links-right" >
-        <a
-          class="link-login btn-cta btn btn-outline-primary rounded-pill"
-          routerLink="/login"
-          (click)="gotoAndClose('/login')" 
-        >
-          <i class="bi bi-lock-fill me-1"></i> Sign in
+      <!-- Auth -->
+      <div class="nav-actions">
+        <a class="btn btn-outline-primary nav-btn" routerLink="/login" (click)="gotoAndClose('/login')">
+          <app-icon name="lock"></app-icon> Sign in
         </a>
-
-        <a
-          class="btn-cta btn btn-primary rounded-pill"
-          routerLink="/register"
-          (click)="gotoAndClose('/register')"
-        >
+        <a class="btn btn-primary nav-btn" routerLink="/register" (click)="gotoAndClose('/register')">
           Register
         </a>
       </div>
-       </div>
-    
     </div>
-  </div>
-</nav>
+  </nav>
+</header>
+
+<!-- Mobile backdrop -->
+<div class="nav-backdrop d-lg-none" *ngIf="!isCollapsed" (click)="toggleCollapse()" aria-hidden="true"></div>

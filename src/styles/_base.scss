@@ -1,0 +1,260 @@
+/* =====================================================================
+   BASE — typography, links, focus, forms, buttons
+   ===================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--if-font);
+  color: var(--if-text);
+  background: var(--if-white);
+  font-size: var(--if-fs-base);
+  line-height: var(--if-lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--if-brand-900);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: var(--if-lh-snug);
+}
+
+/* Display headings: bold, tightly tracked Inter, echoing the IconFilers wordmark */
+h1, h2, .h1, .h2 {
+  font-family: var(--if-serif);
+  font-weight: var(--if-display-weight);
+  letter-spacing: var(--if-display-tracking);
+  line-height: 1.12;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.text-muted {
+  color: var(--if-text-muted) !important;
+}
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--if-dur) var(--if-ease);
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--if-selection);
+}
+
+/* Container width — calmer line lengths on very wide screens */
+@media (min-width: 1400px) {
+  .container,
+  .container-lg,
+  .container-xl,
+  .container-xxl {
+    max-width: 1240px;
+  }
+}
+
+/* Phones: slim 16px side gutters so content uses the screen width */
+@media (max-width: 575.98px) {
+  .container,
+  .container-xl {
+    --bs-gutter-x: 2rem;
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--if-brand-600);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Buttons ----------
+   Bootstrap buttons are re-themed through their own CSS variables.
+   The homepage hero's gold button is set in home.component.scss. */
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-font-size: var(--if-fs-ui);
+  --bs-btn-border-radius: var(--if-radius-sm);
+  --bs-btn-focus-box-shadow: var(--if-focus-ring);
+  --bs-btn-disabled-opacity: 1; /* disabled = solid muted fill (still legible), not a faded brand colour */
+  letter-spacing: 0.005em;
+}
+
+.btn {
+  transition: background-color var(--if-dur) var(--if-ease), border-color var(--if-dur) var(--if-ease),
+    color var(--if-dur) var(--if-ease), box-shadow var(--if-dur) var(--if-ease);
+}
+
+.btn-lg {
+  --bs-btn-padding-x: 1.6rem;
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-font-size: var(--if-fs-base);
+  --bs-btn-border-radius: var(--if-radius-sm);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--if-white);
+  --bs-btn-bg: var(--if-brand-900);
+  --bs-btn-border-color: var(--if-brand-900);
+  --bs-btn-hover-color: var(--if-white);
+  --bs-btn-hover-bg: var(--if-brand-700);
+  --bs-btn-hover-border-color: var(--if-brand-700);
+  --bs-btn-active-color: var(--if-white);
+  --bs-btn-active-bg: var(--if-brand-950);
+  --bs-btn-active-border-color: var(--if-brand-950);
+  --bs-btn-disabled-color: var(--if-white);
+  --bs-btn-disabled-bg: var(--if-disabled);
+  --bs-btn-disabled-border-color: var(--if-disabled);
+}
+
+/* Secondary: white with burgundy border and text */
+.btn-outline-primary,
+.btn-secondary {
+  --bs-btn-color: var(--if-brand-900);
+  --bs-btn-bg: var(--if-white);
+  --bs-btn-border-color: var(--if-brand-900);
+  --bs-btn-hover-color: var(--if-brand-950);
+  --bs-btn-hover-bg: var(--if-bg-soft);
+  --bs-btn-hover-border-color: var(--if-brand-950);
+  --bs-btn-active-color: var(--if-brand-950);
+  --bs-btn-active-bg: var(--if-bg-soft);
+  --bs-btn-active-border-color: var(--if-brand-950);
+  --bs-btn-disabled-color: var(--if-disabled);
+  --bs-btn-disabled-bg: var(--if-white);
+  --bs-btn-disabled-border-color: var(--if-border-strong);
+}
+
+/* Premium CTA: champagne gold with deep-burgundy text (5.7:1; 4.5:1 on hover) */
+.btn-gold {
+  --bs-btn-color: var(--if-brand-950);
+  --bs-btn-bg: var(--if-gold);
+  --bs-btn-border-color: var(--if-gold);
+  --bs-btn-hover-color: var(--if-brand-950);
+  --bs-btn-hover-bg: var(--if-orange);
+  --bs-btn-hover-border-color: var(--if-orange);
+  --bs-btn-active-color: var(--if-brand-950);
+  --bs-btn-active-bg: var(--if-orange);
+  --bs-btn-active-border-color: var(--if-orange);
+  --bs-btn-focus-shadow-rgb: 184, 138, 54;
+  --bs-btn-disabled-color: var(--if-brand-950);
+  --bs-btn-disabled-bg: var(--if-gold-soft);
+  --bs-btn-disabled-border-color: var(--if-gold-soft);
+}
+
+.btn:disabled,
+.btn.disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Forms ---------- */
+
+.form-label {
+  font-size: var(--if-fs-sm);
+  font-weight: 600;
+  color: var(--if-brand-700);
+  margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid var(--if-border-strong);
+  border-radius: var(--if-radius-sm);
+  color: var(--if-text);
+  padding: 0.7rem 0.9rem;
+  font-size: var(--if-fs-ui);
+  background-color: var(--if-white);
+  box-shadow: var(--if-shadow-xs);
+  transition: border-color var(--if-dur) var(--if-ease), box-shadow var(--if-dur) var(--if-ease);
+}
+
+.form-control::placeholder {
+  color: var(--if-placeholder);
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: var(--if-hover-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--if-brand-600);
+  box-shadow: var(--if-focus-ring);
+  color: var(--if-text);
+}
+
+.form-floating > .form-control,
+.form-floating > .form-select {
+  height: calc(3.6rem + 2px);
+  min-height: calc(3.6rem + 2px);
+  padding-top: 1.7rem;
+  padding-bottom: 0.55rem;
+}
+
+.form-floating > label {
+  color: var(--if-text-muted);
+  font-size: var(--if-fs-ui);
+  padding: 1.05rem 0.9rem;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+  color: var(--if-brand-600);
+  transform: scale(0.82) translateY(-0.55rem) translateX(0.12rem);
+}
+
+.form-floating > .form-control:focus ~ label::after,
+.form-floating > .form-control:not(:placeholder-shown) ~ label::after {
+  background: transparent;
+}
+
+.form-check-input {
+  border-color: var(--if-border-strong);
+}
+
+.form-check-input:checked {
+  background-color: var(--if-brand-600);
+  border-color: var(--if-brand-600);
+}
+
+.form-check-input:focus {
+  box-shadow: var(--if-focus-ring);
+  border-color: var(--if-brand-600);
+}
+
+/* ---------- Body scroll lock while the mobile menu is open ---------- */
+body.mobile-nav-open {
+  overflow: hidden;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

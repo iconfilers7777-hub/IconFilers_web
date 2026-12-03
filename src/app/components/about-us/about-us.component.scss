@@ -1,165 +1,184 @@
-.aboutus-section-adv {
-  position: relative;
+/* =====================================================================
+   ABOUT US — editorial layout matching the homepage front page:
+   flag between rules, serif title, quote as standfirst, the three
+   strengths as ruled newspaper columns, and a framed call-to-action.
+   Serif is Georgia (installed everywhere): no web-font download.
+   ===================================================================== */
+
+:host {
+  --about-serif: Georgia, "Times New Roman", Times, serif;
 }
 
-.aboutus-bg {
-  position: absolute;
-  inset: 0;
-  border-radius: 36px;
-  opacity: 0.9;
-  z-index: 0;
+/* ---------- Header ---------- */
+.about-header {
+  text-align: center;
+  padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem) clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
 }
 
-/* IMAGE CARD */
-.aboutus-img-card {
-  max-width: 420px;
-  border-radius: 24px;
-  box-shadow: 0 18px 40px #18315326;
-  overflow: hidden;
-  position: relative;
-  background: #ffffff;
+.about-kicker {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 clamp(1.25rem, 1rem + 1vw, 2rem);
+  padding-top: 0.9rem;
+  border-top: 4px double var(--if-brand-900);
+  font-size: var(--if-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--if-gold-ink);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--if-rule-warm);
+  }
 }
 
-.team-img {
-  border-radius: 24px;
-  max-height: 470px;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.team-img:hover {
-  transform: scale(1.04) rotate(-1deg);
-}
-
-/* Caption & stats */
-.img-caption {
-  bottom: 16px;
-  left: 18px;
-  font-size: 0.98rem;
-  background: #eaf4fe;
-  box-shadow: 0 2px 14px #26adf37c;
-}
-
-.aboutus-stats {
-  bottom: 16px;
-  right: 18px;
-}
-
-.stat-pill {
-  background: rgba(24, 49, 83, 0.9);
-  color: #fff;
-  border-radius: 999px;
-  font-size: 0.78rem;
-}
-
-/* CONTENT CARD */
-.aboutus-content-card {
-  border-radius: 24px;
-  box-shadow: 0 10px 38px #18315316;
-  z-index: 1;
-  position: relative;
-}
-
-.aboutus-highlight {
-  background: #f8fbff;
-  box-shadow: 0 2px 10px #2697af12;
-  border: 1.5px solid #e2e8ef;
-  font-size: 0.98rem;
-}
-
-.aboutus-detail {
-  font-size: 1rem;
-  margin-top: 16px;
-  background: rgba(44, 123, 185, 0.05);
-  border-left: 3.5px solid #256bfa;
-  padding: 10px 16px;
-  border-radius: 0 12px 12px 0;
-}
-
-/* CTA button + animated text */
-.btn.glow-btn {
+.about-title {
+  font-family: var(--about-serif);
+  font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.5rem);
   font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 0 12px #44c3e6cc;
-  background: linear-gradient(120deg, #256bfa 55%, #44c3e5 100%);
-  border: none;
-  animation: slowGlowBtn 2.2s infinite alternate;
-  transition: box-shadow 0.18s, background 0.22s, transform 0.13s;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: none;
+  margin: 0 auto;
+  padding-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-bottom: 1px solid var(--if-brand-900);
 }
 
-@keyframes slowGlowBtn {
-  0% {
-    box-shadow: 0 0 16px #44c3e661;
-  }
-  50% {
-    box-shadow: 0 0 32px #44c3e6bb;
-    background: linear-gradient(120deg, #44c3e5 28%, #256bfa 72%);
-    transform: scale(1.03);
-  }
-  100% {
-    box-shadow: 0 0 16px #44c3e661;
-  }
-}
+/* the quote, set as a standfirst under the headline */
+.about-quote {
+  max-width: 46rem;
+  margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) auto 0;
 
-.slide-in-cta {
-  display: inline-block;
-  font-size: 0.98rem;
-  opacity: 0;
-  animation: slideCta 2s 1s forwards;
-}
-
-@keyframes slideCta {
-  0% {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+  p {
+    margin: 0;
+    font-family: var(--about-serif);
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    line-height: 1.45;
+    color: var(--if-text) !important;
   }
 }
 
-/* Fade / slide entrance */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
+/* ---------- Three strengths as newspaper columns ---------- */
+.about-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--if-brand-900);
+  border-bottom: 4px double var(--if-brand-900);
+}
+
+.about-col {
+  padding: clamp(1.75rem, 1.25rem + 1.25vw, 2.5rem) clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
+
+  &:first-child {
+    padding-left: 0;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  &:last-child {
+    padding-right: 0;
+  }
+
+  & + & {
+    border-left: 1px solid var(--if-rule-warm);
   }
 }
 
-.animate-fade {
-  animation: fade-in 1s ease-out;
+.about-col-ico {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: var(--if-fs-xl);
+  color: var(--if-gold-ink);
+  --ico-stroke: 1.4;
 }
 
-.animate-slide {
-  animation: fade-in 1.1s ease-out;
+.about-col-title {
+  font-family: var(--about-serif);
+  font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--if-rule-warm);
 }
 
-/* Responsive */
-@media (max-width: 991px) {
-  .aboutus-img-card {
-    margin-bottom: 1.5rem;
+.about-col-text {
+  font-family: var(--about-serif);
+  font-size: var(--if-fs-md);
+  line-height: 1.65;
+  color: var(--if-text);
+  margin: 0;
+}
+
+/* drop cap opens the first column, as an article would */
+.about-col-text--lead::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.82;
+  font-weight: 700;
+  color: var(--if-brand-900);
+  margin: 0.06em 0.1em 0 0;
+}
+
+/* ---------- Framed call-to-action ---------- */
+.about-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 44rem;
+  margin: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) auto 0;
+  padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  text-align: center;
+  background: var(--if-bg-alt);
+  /* double frame, like a boxed notice in print */
+  border: 1px solid var(--if-brand-900);
+  box-shadow: inset 0 0 0 5px var(--if-bg-alt), inset 0 0 0 6px var(--if-brand-900);
+}
+
+.about-cta-note {
+  margin: 0;
+  font-family: var(--about-serif);
+  font-style: italic;
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 2.1rem);
+  line-height: 1.25;
+  color: var(--if-brand-900);
+}
+
+.about-cta-btn {
+  --bs-btn-border-radius: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .about-columns {
+    grid-template-columns: 1fr;
   }
-  .aboutus-content-card {
-    padding: 1.75rem 1.5rem;
+
+  .about-col,
+  .about-col:first-child,
+  .about-col:last-child {
+    padding: 1.75rem 0;
   }
-  .aboutus-bg {
-    border-radius: 22px;
-  }
-  .team-img {
-    max-height: 280px;
+
+  .about-col + .about-col {
+    border-left: 0;
+    border-top: 1px solid var(--if-rule-warm);
   }
 }
 
-@media (max-width: 767px) {
-  .aboutus-content-card {
-    padding: 1.5rem 1.25rem;
+@media (max-width: 575.98px) {
+  .about-kicker {
+    gap: 0.75rem;
+    letter-spacing: 0.16em;
   }
-  .aboutus-detail {
-    font-size: 0.95rem;
+
+  .about-cta-btn {
+    width: 100%;
   }
 }

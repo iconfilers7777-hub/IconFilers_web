@@ -1,77 +1,87 @@
-<section class="pricing-section py-5">
+<!-- Page header -->
+<header class="if-page-header">
   <div class="container">
-    <div class="pricing-header text-center mb-4">
-      <img src="https://cdn-icons-png.flaticon.com/512/2920/2920345.png" class="mb-2" style="width:58px" alt="Pricing Icon">
-      <h2 class="fw-bold text-primary">Our Transparent Pricing</h2>
-      <p class="text-muted mb-2"><i class="bi bi-coin"></i> Below are our service fees, always clear and with no hidden charges.</p>
-    </div>
-    <div class="table-responsive">
-      <table class="table pricing-table table-borderless shadow-sm rounded-4">
-        <thead>
-          <tr class="table-primary">
-            <th class="ps-4" style="min-width:220px;">Name Of The Service</th>
-            <th style="min-width:110px;">Fees</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="ps-4">FEDERAL (1040)</td>
-            <td>$29</td>
-          </tr>
-          <tr>
-            <td class="ps-4">EACH STATE RETURN</td>
-            <td>$39</td>
-          </tr>
-          <tr>
-            <td class="ps-4">FEDERAL – NR RETURN (1040NR)</td>
-            <td>$49.99</td>
-          </tr>
-          <tr>
-            <td class="ps-4">ITIN FILING - Notarisation Process</td>
-            <td>$250</td>
-          </tr>
-          <tr>
-            <td class="ps-4">ITIN FILING – Physical Process</td>
-            <td>$150</td>
-          </tr>
-          <tr>
-            <td class="ps-4">SCHEDULE C,E & 1099MISC</td>
-            <td>$119.99</td>
-          </tr>
-          <tr>
-            <td class="ps-4">FBAR FILING/FATCA FILING</td>
-            <td>$19.99</td>
-          </tr>
-          <tr>
-            <td class="ps-4">STATE RENTAL CREDIT & OSTC CREDIT PLANNING</td>
-            <td>$19.99</td>
-          </tr>
-          <tr>
-            <td class="ps-4">CITY RETURN & COUNTY TAXES</td>
-            <td>$19.99</td>
-          </tr>
-          <tr>
-            <td class="ps-4">STOCK TRANSACTION (PER PAGE)</td>
-            <td>$10.00</td>
-          </tr>
-          <tr>
-            <td class="ps-4">AMENDED RETURN CHARGES</td>
-            <td>$150.00</td>
-          </tr>
-          <tr>
-            <td class="ps-4">OPTIMIZED TAX PLANNING CHARGES</td>
-            <td>$150.00</td>
-          </tr>
-          <tr class="table-success fw-bold free-row">
-            <td class="ps-4"><i class="bi bi-patch-check text-success me-2"></i> UNLIMITED TAX REPRESENTATION FOR 8 SUCCESSIVE YEARS</td>
-            <td class="text-success">Free</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="pricing-footer text-center mt-4">
-      <span class="fw-semibold text-primary"><i class="bi bi-info-circle me-1"></i> Need personalized planning?</span>
-      <a class="btn btn-outline-primary rounded-pill ms-2 px-4 fw-bold" routerLink="/contact-us" >Contact us for a quote</a>
+    <h1 class="if-page-title">Our Transparent Pricing</h1>
+    <p class="if-lead mb-0">
+      Below are our service fees, always clear and with no hidden charges.
+    </p>
+  </div>
+</header>
+
+<section class="if-section pricing-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-9 col-lg-10">
+        <div class="pricing-table-wrap">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th scope="col">Name Of The Service</th>
+                <th scope="col" class="fee-col">Fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FEDERAL (1040)</td>
+                <td class="fee-col">$29</td>
+              </tr>
+              <tr>
+                <td>EACH STATE RETURN</td>
+                <td class="fee-col">$39</td>
+              </tr>
+              <tr>
+                <td>FEDERAL – NR RETURN (1040NR)</td>
+                <td class="fee-col">$49.99</td>
+              </tr>
+              <tr>
+                <td>ITIN FILING - Notarisation Process</td>
+                <td class="fee-col">$250</td>
+              </tr>
+              <tr>
+                <td>ITIN FILING – Physical Process</td>
+                <td class="fee-col">$150</td>
+              </tr>
+              <tr>
+                <td>SCHEDULE C,E & 1099MISC</td>
+                <td class="fee-col">$119.99</td>
+              </tr>
+              <tr>
+                <td>FBAR FILING/FATCA FILING</td>
+                <td class="fee-col">$19.99</td>
+              </tr>
+              <tr>
+                <td>STATE RENTAL CREDIT & OSTC CREDIT PLANNING</td>
+                <td class="fee-col">$19.99</td>
+              </tr>
+              <tr>
+                <td>CITY RETURN & COUNTY TAXES</td>
+                <td class="fee-col">$19.99</td>
+              </tr>
+              <tr>
+                <td>STOCK TRANSACTION (PER PAGE)</td>
+                <td class="fee-col">$10.00</td>
+              </tr>
+              <tr>
+                <td>AMENDED RETURN CHARGES</td>
+                <td class="fee-col">$150.00</td>
+              </tr>
+              <tr>
+                <td>OPTIMIZED TAX PLANNING CHARGES</td>
+                <td class="fee-col">$150.00</td>
+              </tr>
+              <tr class="free-row">
+                <td><app-icon name="seal" class="free-ico"></app-icon> UNLIMITED TAX REPRESENTATION FOR 8 SUCCESSIVE YEARS</td>
+                <td class="fee-col">Free</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pricing-footer">
+          <span class="pricing-footer-text"><app-icon name="info"></app-icon> Need personalized planning?</span>
+          <a class="btn btn-outline-primary" routerLink="/contact-us">Contact us for a quote</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

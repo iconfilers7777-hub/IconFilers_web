@@ -1,190 +1,193 @@
+/* Sign in */
+
+.login-section-login-screen {
+  position: relative;
+  min-height: calc(100vh - var(--if-header-h) - 38px);
+  background: var(--if-bg-alt);
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) !important;
+  overflow: hidden;
+}
+
 .login-section-login-screen::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  background-image: url('https://i.pinimg.com/736x/45/ea/5f/45ea5fca501137da0b1648ec29f0a8cf.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  display: none;
+}
 
-  filter: blur(6px);          /* 👈 ADJUST BLUR HERE */
-  transform: scale(1.08);     /* avoids blur cropping edges */
-  z-index: -1;                /* keep it behind content */
-  opacity: 0.92;              /* slight dimming, optional */
+.login-section-login-screen > .container {
+  position: relative;
 }
 
 .login-card-login-screen {
-  background: #fff;
-  border-radius: 28px;
-  box-shadow: 0 13px 48px #44c3e612;
-  position: relative;
-  padding-top: 42px;
-  padding-bottom: 38px;
-  z-index: 2;
+  background: var(--if-white);
+  border: 1px solid var(--if-border);
+  border-radius: var(--if-radius-lg) !important;
+  box-shadow: var(--if-shadow-lg) !important;
+  padding: clamp(2rem, 1.5rem + 2vw, 2.75rem) clamp(1.5rem, 1rem + 2vw, 2.5rem) !important;
+  overflow: hidden;
+}
+
+.login-card-login-screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--if-gold);
 }
 
 .login-top-icon {
-  position: absolute;
-  top: -25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #eaf4fe;
-  border-radius: 50%;
-  width: 55px; height: 55px;
-  box-shadow: 0 4px 18px #256bfa10;
-  text-align: center; line-height: 58px;
-  z-index: 3;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+
+  .auth-mark {
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    box-shadow: none;
+  }
+}
+
+/* decorative glyphs in labels/buttons are retired; the fields speak for themselves */
+.form-floating > label .bi,
+.btn-gradient-login .bi {
+  display: none;
 }
 
 .text-gradient-login {
-  background: linear-gradient(90deg,#256bfa 20%,#44c3e5 80%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  font-weight: var(--if-display-weight);
+  font-size: var(--if-fs-2xl);
+  color: var(--if-brand-900);
+  letter-spacing: -0.02em;
 }
 
-.btn-gradient-login {
-  background: linear-gradient(120deg, #256bfa 50%, #44c3e5 100%);
-  color: #fff;
-  font-weight: 700;
-  border: none;
-  transition: box-shadow .15s, transform .13s;
-  box-shadow: 0 0 10px #256bfa35;
+/* Validation messages (rendered by *ngIf, made visible here) */
+.invalid-feedback {
+  display: block;
+  font-size: var(--if-fs-xs);
+  color: var(--if-danger);
+  margin-top: 0.35rem;
 }
 
-.btn-gradient-login:hover {
-  box-shadow: 0 2px 18px #256bfa48;
-  transform: translateY(-2px) scale(1.024);
+.login-glow:focus {
+  border-color: var(--if-brand-600);
+}
+
+.password-toggle {
+  position: absolute;
+  top: calc(1.8rem + 1px);
+  right: 14px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--if-text-muted);
+  z-index: var(--if-z-raised);
+  font-size: var(--if-fs-md);
+  line-height: 1;
+  padding: 6px;
+  border-radius: 6px;
+
+  &:hover {
+    color: var(--if-brand-900);
+    background: var(--if-bg-alt);
+  }
 }
 
 .login-link {
-  color: #2196f3;
+  color: var(--if-brand-600) !important;
   text-decoration: none;
-  transition: color .13s;
+
+  &:hover {
+    color: var(--if-brand-900) !important;
+    text-decoration: underline;
+  }
 }
 
-.login-link:hover { color: #045fb4; text-decoration: underline; }
-
-.login-glow {
-  border-radius: 16px;
-  border: 1.7px solid #b6e0ff;
-  box-shadow: none;
-  background: #f8fafc;
-  font-size: 1.1em;
-  transition: border-color 0.19s, box-shadow 0.17s;
-}
-.login-glow:focus {
-  border-color: #44c3e5;
-  box-shadow: 0 0 0 2px #44c3e663;
-}
-
-/* Responsive tweaks */
-@media (max-width:991px) {
-  .login-section-login-screen { background-size: cover; }
-  .login-card-login-screen { padding: 18px 6px 16px 6px; border-radius: 16px;}
+/* Primary action */
+.btn-gradient-login {
+  --bs-btn-color: var(--if-white);
+  --bs-btn-bg: var(--if-brand-900);
+  --bs-btn-border-color: var(--if-brand-900);
+  --bs-btn-hover-color: var(--if-white);
+  --bs-btn-hover-bg: var(--if-brand-600);
+  --bs-btn-hover-border-color: var(--if-brand-600);
+  --bs-btn-active-color: var(--if-white);
+  --bs-btn-active-bg: var(--if-brand-700);
+  --bs-btn-active-border-color: var(--if-brand-700);
+  --bs-btn-disabled-color: var(--if-white);
+  --bs-btn-disabled-bg: var(--if-disabled);
+  --bs-btn-disabled-border-color: var(--if-disabled);
+  font-size: var(--if-fs-ui);
 }
 
-
-
-/* ------------------------------
-   TOAST CONTAINER
------------------------------- */
+/* ---------- Toast ---------- */
 .app-toast {
   min-width: 260px;
-  max-width: 320px;
-  padding: 14px 18px;
-  border-radius: 12px;
-  color: #fff;
-  font-family: inherit;
-  box-shadow: 0 10px 32px rgba(20, 25, 48, 0.18);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  opacity: 0;
-  transform: translateY(-20px) scale(0.96);
-  animation: toastSlideDown 0.35s cubic-bezier(.22,1.2,.36,1) forwards;
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255,255,255,0.12);
+  max-width: 360px;
+  background: var(--if-white);
+  border: 1px solid var(--if-border);
+  border-left: 4px solid var(--if-success);
+  border-radius: var(--if-radius);
+  box-shadow: var(--if-shadow-lg);
+  padding: 0.9rem 1.1rem;
+  font-size: var(--if-fs-sm);
+  color: var(--if-text);
 }
 
-/* SUCCESS TOAST */
-.toast-success {
-  background: linear-gradient(135deg, #16a34a 0%, #0ea5e9 100%);
+.app-toast.toast-error {
+  border-left-color: var(--if-danger);
 }
 
-/* ERROR TOAST */
-.toast-error {
-  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
-}
-
-/* TEXT & LAYOUT */
 .toast-content strong {
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: .4px;
+  display: block;
+  color: var(--if-brand-900);
+  margin-bottom: 0.15rem;
 }
 
-.toast-message {
-  font-size: 0.92rem;
-  font-weight: 500;
-  opacity: 0.95;
+.toast-slide {
+  animation: toastIn 240ms var(--if-ease);
 }
 
-/* ------------------------------
-   ANIMATIONS
------------------------------- */
-@keyframes toastSlideDown {
-  0% {
+@keyframes toastIn {
+  from {
     opacity: 0;
-    transform: translateY(-20px) scale(0.96);
+    transform: translateY(-8px);
   }
-  100% {
+  to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 }
 
-/* Fade-out if you want autohide animation */
-@keyframes toastFadeOut {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to   { opacity: 0; transform: translateY(-10px) scale(.96); }
-}
-
-/* ------------------------------
-   POSITION WRAPPER
------------------------------- */
-.toast-wrapper {
+/* ---------- Reset password modal ---------- */
+.modal-backdrop-custom {
   position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 50000;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  inset: 0;
+  background: var(--if-overlay);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: var(--if-z-overlay);
 }
 
-/* Optional: stack multiple toasts */
-.app-toast + .app-toast {
-  margin-top: 12px;
-}
-.reset-modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 20001;
-  width: 100%;
-  max-width: 420px;
-}
-.password-toggle {
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  transform: translateY(-50%);
-  cursor: pointer;
-  color: #6c757d;
-  z-index: 5;
-  font-size: 1.1rem;
+.modal.show.d-block {
+  z-index: var(--if-z-modal);
 }
 
-.password-toggle:hover {
-  color: #0d6efd;
+.modal-content {
+  border: 1px solid var(--if-border);
+  border-radius: var(--if-radius-lg) !important;
+
+  .modal-ico {
+    color: var(--if-gold-ink);
+    margin-right: 0.5rem;
+    vertical-align: -0.15em;
+  }
+
+  .modal-title {
+    color: var(--if-brand-900);
+    font-size: var(--if-fs-lead);
+  }
 }

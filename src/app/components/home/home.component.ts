@@ -46,6 +46,27 @@ export class HomeComponent implements AfterViewInit {
   }
 
  
+  /* ---------- "Choose how you'd like to file" selector ---------- */
+  activeWay = 0;
+  readonly wayCount = 3;
+
+  selectWay(i: number): void {
+    this.activeWay = i;
+  }
+
+  /** WAI-ARIA tabs: arrow keys / Home / End move between options */
+  onWayKey(event: KeyboardEvent): void {
+    const keys: Record<string, number> = {
+      ArrowDown: this.activeWay + 1, ArrowRight: this.activeWay + 1,
+      ArrowUp: this.activeWay - 1, ArrowLeft: this.activeWay - 1,
+      Home: 0, End: this.wayCount - 1
+    };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    this.activeWay = (keys[event.key] + this.wayCount) % this.wayCount;
+    setTimeout(() => document.getElementById(`way-tab-${this.activeWay}`)?.focus());
+  }
+
   goToContact() {
     // Use router so user stays in SPA
     this.router.navigate(['/contact-us']);

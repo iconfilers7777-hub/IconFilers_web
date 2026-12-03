@@ -1,0 +1,154 @@
+/* =====================================================================
+   ICON FILERS — DESIGN TOKENS
+   Single source of truth for colour, type, spacing, radius and elevation.
+   ===================================================================== */
+
+:root {
+  /* ---------- Brand palette (Luxury Burgundy · Champagne Gold · Warm Ivory) ----------
+     Canonical values. Components use the --if-* role tokens below, which point here. */
+  --brand-primary: #510019;       /* signature burgundy — hero, headings, primary buttons */
+  --brand-primary-dark: #390011;  /* deep burgundy — footer, dark bands, hover */
+  --brand-secondary: #760d2b;     /* burgundy light — links, secondary accents */
+  --brand-gold: #b88a36;          /* champagne gold — fills, rules, icons; text only on burgundy (4.9:1) */
+  --brand-gold-hover: #a57928;
+  --brand-gold-ink: #86601e;      /* darker champagne for SMALL gold text on white/ivory (5.7:1 / 5.1:1);
+                                     #b88a36 itself is 3.1:1 on white, so icons and large text only */
+  --surface-white: #ffffff;
+  --surface-ivory: #f7f3ec;
+  --surface-rose: #eee6e8;
+  --text-primary: #252126;        /* 15.9:1 on white */
+  --text-secondary: #70666a;      /* 5.5:1 on white, 5.0:1 on ivory */
+  --border-default: #e9e3e4;
+
+  /* ---------- Role tokens (used by every component) ---------- */
+  --if-burgundy: var(--brand-primary);
+  --if-brand-950: var(--brand-primary-dark);
+  --if-brand-900: var(--brand-primary);
+  --if-brand-700: var(--brand-primary-dark); /* hover / pressed */
+  --if-brand-600: var(--brand-secondary);    /* links */
+  --if-brand-500: #8a2a45;
+  --if-brand-400: #a95a70;
+  --if-white: var(--surface-white);
+  --if-bg-alt: var(--surface-ivory);         /* section tint */
+  --if-bg-soft: var(--surface-rose);         /* subtle hover / soft fills */
+  --if-paper: var(--surface-ivory);
+  --if-paper-warm: var(--surface-ivory);     /* process steps, tab panels */
+  --if-rule-warm: #e4dacb;                   /* hairline on ivory panels */
+  --if-text: var(--text-primary);
+  --if-text-muted: var(--text-secondary);
+  --if-border: var(--border-default);
+  --if-border-strong: #d3c7ca;
+  --if-gold: var(--brand-gold);
+  --if-orange: var(--brand-gold-hover);      /* former orange role = gold hover */
+  --if-gold-ink: var(--brand-gold-ink);      /* gold TEXT on light surfaces */
+  --if-gold-light: var(--brand-gold);        /* gold on burgundy */
+  --if-gold-soft: #f3eadb;                   /* champagne tint */
+  --if-on-dark: #ead6db;                     /* body copy on burgundy (11.1:1) */
+  --if-on-dark-muted: #d4b3bc;
+  --if-success: #2a7352;
+  --if-success-bg: #e8f3ee;
+  --if-danger: #b42318;
+  --if-disabled: #7f6e73;
+  --if-placeholder: #7f6e73;
+  --if-hover-border: #cdbfc2;
+  --if-focus: var(--brand-primary);
+  --if-focus-ring: 0 0 0 3px rgba(81, 0, 25, 0.18);
+  --if-selection: rgba(184, 138, 54, 0.28);
+
+  /* Translucent roles on burgundy surfaces */
+  --if-on-dark-rule: rgba(255, 255, 255, 0.22);
+  --if-on-dark-hairline: rgba(255, 255, 255, 0.14);
+  --if-overlay: rgba(57, 0, 17, 0.55);
+  --if-gold-ring: rgba(184, 138, 54, 0.55);
+
+  /* Typography */
+  --if-serif: var(--if-font); /* display face: Inter, per brand tokens (name kept for existing references) */
+  --if-display-weight: 700;
+  --if-display-tracking: -0.025em;
+  --if-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --if-fs-2xs: 0.75rem;    /* 12px — eyebrows, table heads only */
+  --if-fs-xs: 0.8125rem;   /* 13px */
+  --if-fs-ui: 0.9375rem;   /* 15px — buttons, inputs, nav */
+  --if-fs-sm: 0.875rem;    /* 14px */
+  --if-fs-base: 1rem;      /* 16px */
+  --if-fs-md: 1.0625rem;   /* 17px */
+  --if-fs-lead: 1.125rem;  /* 18px */
+  --if-fs-lg: 1.25rem;     /* 20px */
+  --if-fs-xl: 1.5rem;      /* 24px */
+  --if-fs-2xl: 1.875rem;   /* 30px */
+  --if-fs-h4: 1.375rem;    /* 22px */
+  --if-fs-h3: clamp(1.375rem, 1.1rem + 0.8vw, 1.625rem);
+  --if-fs-h2: clamp(2rem, 1.5rem + 1.6vw, 2.875rem);
+  --if-fs-h1: clamp(2.4rem, 1.7rem + 2.6vw, 3.75rem);
+  --if-lh-tight: 1.18;
+  --if-lh-snug: 1.35;
+  --if-lh-body: 1.65;
+
+  /* Spacing */
+  --if-space-1: 0.25rem;
+  --if-space-2: 0.5rem;
+  --if-space-3: 0.75rem;
+  --if-space-4: 1rem;
+  --if-space-5: 1.5rem;
+  --if-space-6: 2rem;
+  --if-space-7: 3rem;
+  --if-space-8: 4rem;
+  --if-section-y: clamp(3.5rem, 2.25rem + 4.5vw, 6.5rem);
+  --if-gutter: clamp(1.25rem, 0.75rem + 2vw, 2rem);
+
+  /* Radius */
+  --if-radius-sm: 6px;
+  --if-radius: 10px;
+  --if-radius-lg: 16px;
+  --if-radius-btn: 8px;
+
+  /* Elevation */
+  --if-shadow-xs: 0 1px 2px rgba(81, 0, 25, 0.05);
+  --if-shadow-sm: 0 1px 3px rgba(81, 0, 25, 0.06), 0 1px 2px rgba(81, 0, 25, 0.04);
+  --if-shadow-md: 0 12px 32px -16px rgba(81, 0, 25, 0.22), 0 2px 6px rgba(81, 0, 25, 0.04);
+  --if-shadow-lg: 0 24px 56px -24px rgba(81, 0, 25, 0.3);
+
+  /* Motion */
+  --if-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --if-dur: 180ms;
+
+  /* Layout */
+  --if-header-h: 76px;  /* tablet/phone bar; desktop masthead value below */
+  /* Breakpoints (Bootstrap's, the only ones used): sm 576 · md 768 · lg 992 · xl 1200 · xxl 1400.
+     Media queries use the max-width form `(max-width: <bp - 0.02px>)`. */
+
+  /* Stacking order — one scale, no ad-hoc values */
+  --if-z-raised: 5;
+  --if-z-sticky: 1020;
+  --if-z-header: 1030;
+  --if-z-drawer: 1040;
+  --if-z-overlay: 1050;
+  --if-z-modal: 1055;
+  --if-z-toast: 1090;
+
+  /* Bootstrap bridge — colour utilities resolve to the brand palette */
+  --bs-body-font-family: var(--if-font);
+  --bs-body-color: #252126;
+  --bs-body-color-rgb: 37, 33, 38;
+  --bs-primary: #510019;
+  --bs-primary-rgb: 81, 0, 25;
+  --bs-primary-text-emphasis: #390011;
+  --bs-primary-bg-subtle: #f6ecef;
+  --bs-primary-border-subtle: #e3c6cd;
+  --bs-link-color: #760d2b;
+  --bs-link-color-rgb: 118, 13, 43;
+  --bs-link-hover-color: #510019;
+  --bs-link-hover-color-rgb: 81, 0, 25;
+  --bs-border-color: #e9e3e4;
+  --bs-secondary-color: rgba(37, 33, 38, 0.72);
+  --bs-tertiary-bg: #f7f3ec;
+  --bs-warning: #b88a36;
+  --bs-warning-rgb: 184, 138, 54;
+}
+
+/* Desktop: two-row masthead (logo row + 48px section bar, compacted on scroll) */
+@media (min-width: 992px) {
+  :root {
+    --if-header-h: 124px;
+  }
+}

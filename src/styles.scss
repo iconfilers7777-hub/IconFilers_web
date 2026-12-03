@@ -1,1 +1,9 @@
-/* You can add Icon styles to this file, and also import other style files */
+/* =====================================================================
+   ICON FILERS — GLOBAL STYLES
+   Order matters: tokens → base → components → page systems.
+   ===================================================================== */
+
+@use "styles/tokens";
+@use "styles/base";
+@use "styles/components";
+@use "styles/service-pages";

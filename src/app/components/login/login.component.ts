@@ -118,12 +118,21 @@ export class LoginComponent implements OnInit, AfterViewInit {
     return password && confirmPassword && password !== confirmPassword;
   }
 
+  private forgotTrigger: HTMLElement | null = null;
+
   openForgotPassword(): void {
+    this.forgotTrigger = document.activeElement as HTMLElement | null;
     this.showForgotModal = true;
+    // move focus into the dialog once it renders, so Escape and screen readers work from the start
+    setTimeout(() => document.querySelector<HTMLElement>('[aria-labelledby="forgotTitle"] input')?.focus());
   }
 
   closeForgotPassword(): void {
+    const wasOpen = this.showForgotModal;
     this.showForgotModal = false;
+    if (wasOpen) {
+      setTimeout(() => this.forgotTrigger?.focus());
+    }
     this.forgotForm.reset();
     this.showForgotPassword = false;
     this.showForgotConfirm = false;

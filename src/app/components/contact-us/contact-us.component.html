@@ -1,37 +1,36 @@
-<section class="contactus-unique-section py-5">
-  <div class="container position-relative">
-    <!-- Decorative Floating Icons -->
-    <i class="bi bi-envelope-paper heart-float-icon text-primary"></i>
-    <i class="bi bi-geo-alt-fill pin-float-icon text-danger"></i>
+<!-- Page header -->
+<header class="if-page-header">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <p class="if-eyebrow">Contact us</p>
+        <h1 class="if-page-title">We'd love to hear from you</h1>
+        <p class="if-lead mb-0">
+          Have questions about US taxes, ITIN or filings? Send us a message and our team will get back within 1–2 business days.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <div class="row g-0 align-items-stretch">
+<section class="if-section contact-section">
+  <div class="container">
+    <div class="row gy-5 gx-lg-5">
       <!-- FORM -->
-      <div class="col-lg-7 mb-5 mb-lg-0">
-        <div class="contactus-bubble p-5 shadow-lg rounded-4 position-relative bg-white h-100">
-          <div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
-            <div>
-              <p class="contactus-kicker mb-1 text-uppercase">Contact us</p>
-              <h2 class="fw-bold mb-0 text-primary">
-                <i class="bi bi-chat-dots-heart me-1"></i>We'd love to hear from you
-              </h2>
-              <p class="text-muted small mt-2 mb-0">
-                Have questions about US taxes, ITIN or filings? Send us a message and our team will get back within 1–2 business days.
-              </p>
-            </div>
-          </div>
-
+      <div class="col-lg-7">
+        <div class="contact-form-card">
           <form>
-            <div class="row g-3">
+            <div class="row g-3 g-md-4">
               <!-- Name -->
               <div class="col-12 col-md-6">
                 <label class="form-label" for="contactName">Your Name</label>
-                <input id="contactName" type="text" class="form-control form-bubble" placeholder="John Doe" required>
+                <input id="contactName" type="text" class="form-control" placeholder="John Doe" required>
               </div>
 
               <!-- Email -->
               <div class="col-12 col-md-6">
                 <label class="form-label" for="contactEmail">Your Email</label>
-                <input id="contactEmail" type="email" class="form-control form-bubble" placeholder="you@email.com" required>
+                <input id="contactEmail" type="email" class="form-control" placeholder="you@email.com" required>
               </div>
 
               <!-- Phone -->
@@ -40,79 +39,77 @@
                 <input
                   id="contactPhone"
                   type="tel"
-                  class="form-control form-bubble"
+                  class="form-control"
                   placeholder="+1 470-480-1881">
               </div>
 
               <!-- Subject -->
               <div class="col-12 col-md-6">
                 <label class="form-label" for="contactSubject">Subject</label>
-                <input id="contactSubject" type="text" class="form-control form-bubble" placeholder="Short summary">
+                <input id="contactSubject" type="text" class="form-control" placeholder="Short summary">
               </div>
 
               <!-- Message -->
               <div class="col-12">
                 <label class="form-label" for="contactMessage">Message</label>
-                <textarea id="contactMessage" class="form-control form-bubble" style="min-height: 110px;" placeholder="Tell us a bit more…" required></textarea>
+                <textarea id="contactMessage" class="form-control contact-message" placeholder="Tell us a bit more…" required></textarea>
               </div>
 
               <!-- Submit + quick info -->
-              <div class="col-12 d-flex flex-column flex-md-row align-items-md-center justify-content-between mt-2 gap-3">
-                <div class="small text-muted">
-                  <i class="bi bi-clock-history me-1"></i>Typical response time: <strong>1–2 business days</strong>
+              <div class="col-12">
+                <div class="contact-form-footer">
+                  <div class="contact-response">
+                    <app-icon name="clock"></app-icon>Typical response time: <strong>1–2 business days</strong>
+                  </div>
+                  <button class="btn btn-primary btn-lg contact-submit" type="submit">
+                    <app-icon name="send"></app-icon> Send message
+                  </button>
                 </div>
-                <button class="btn btn-primary px-5 py-2 rounded-pill unique-glow-btn" type="submit">
-                  <i class="bi bi-stars me-2"></i> Send message
-                </button>
               </div>
-            </div>
-
-            <!-- speech tail -->
-            <div class="speech-tail">
-              <svg viewBox="0 0 100 18" width="100%" height="26">
-                <path d="M0,18 C25,2 75,2 100,18" fill="#fff" />
-              </svg>
             </div>
           </form>
         </div>
       </div>
 
-      <!-- CONTACT INFO CARD -->
-      <div class="col-lg-5 d-flex flex-column justify-content-between" style="height: 320px;">
-        <div class="contactus-places d-flex flex-column gap-4 h-100 ms-lg-4 mt-4 mt-lg-0">
-          <!-- USA Block -->
-          <div class="contact-place-block border-0 shadow bg-gradient bg-primary-light rounded-4 p-4 h-100">
-            <div class="d-flex align-items-center mb-2">
-              <img src="https://cdn-icons-png.flaticon.com/128/197/197484.png" width="34" class="me-2" alt="USA Flag">
-              <h5 class="fw-bold mb-0 text-primary">United States of America</h5>
-            </div>
-            <div class="fw-semibold text-dark">ICON FILERS INC</div>
-            <div class="mb-2">
-              1916 HERITAGE DR SW<br>CONYERS, GA 30094
-            </div>
-            <div class="small text-muted mb-1">Phone</div>
-            <a href="tel:+14044244602" class="text-primary-emphasis d-inline-flex align-items-center mb-2">
-              <i class="bi bi-telephone-outbound me-1">+1 404-424-4602</i> 
-            </a>
-            <br>
-             <a href="tel:+14085805788" class="text-primary-emphasis d-inline-flex align-items-center mb-2">
-              +1 408-580-5788
-            </a>
+      <!-- CONTACT INFO -->
+      <div class="col-lg-5">
+        <aside class="contact-office" aria-label="Office details">
+          <div class="office-head">
+            <app-icon name="flag-us" label="USA Flag" class="office-flag"></app-icon>
+            <h2 class="office-country">United States of America</h2>
+          </div>
 
-            <div class="small text-muted mb-1">Email</div>
-            <a href="mailto:info@iconfilers.com" class="d-inline-flex align-items-center text-primary-emphasis">
-              <i class="bi bi-envelope-open me-1"></i> info@iconfilers.com
+          <div class="office-block">
+            <div class="office-label">ICON FILERS INC</div>
+            <address class="office-address">
+              1916 HERITAGE DR SW<br>CONYERS, GA 30094
+            </address>
+          </div>
+
+          <div class="office-block">
+            <div class="office-label">Phone</div>
+            <a href="tel:+14044244602" class="office-link">
+              <app-icon name="phone"></app-icon> +1 404-424-4602
             </a>
-            <br>
-            <a href="mailto:contact@iconfilers.com" class="d-inline-flex align-items-center text-primary-emphasis">
-              contact@iconfilers.com
+            <a href="tel:+14085805788" class="office-link">
+              <app-icon name="phone"></app-icon> +1 408-580-5788
             </a>
           </div>
-        </div>
 
-        <div class="text-center mt-4 small text-muted">
-          <i class="bi bi-shield-lock me-1"></i> Your details are encrypted and kept confidential.
-        </div>
+          <div class="office-block">
+            <div class="office-label">Email</div>
+            <a href="mailto:info@iconfilers.com" class="office-link">
+              <app-icon name="mail"></app-icon> info@iconfilers.com
+            </a>
+            <a href="mailto:contact@iconfilers.com" class="office-link">
+              <app-icon name="mail"></app-icon> contact@iconfilers.com
+            </a>
+          </div>
+        </aside>
+
+        <p class="contact-privacy">
+          <app-icon name="lock"></app-icon> Your details are encrypted and kept confidential.
+        </p>
       </div>
     </div>
   </div>

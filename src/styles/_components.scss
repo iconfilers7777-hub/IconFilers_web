@@ -1,0 +1,268 @@
+/* =====================================================================
+   SHARED COMPONENTS (prefixed .if-)
+   Editorial system: structure comes from type, rules and whitespace —
+   not from boxes, tints and decoration.
+   ===================================================================== */
+
+/* ---------- Sections ---------- */
+.if-section {
+  padding-block: var(--if-section-y);
+  position: relative;
+}
+
+.if-section--alt {
+  background: var(--if-bg-alt);
+}
+
+.if-section--paper {
+  background: var(--if-paper-warm); /* warm paper tone, pairs with the brand gold */
+}
+
+/* formerly a burgundy band; now the same warm ivory as every surface */
+.if-section--navy {
+  background: var(--if-bg-alt);
+  color: var(--if-text);
+}
+
+/* ---------- Labels & headings ---------- */
+.if-eyebrow {
+  display: block;
+  font-family: var(--if-font);
+  font-size: var(--if-fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--if-gold-ink);
+  margin-bottom: 1.1rem;
+}
+
+.if-eyebrow--light {
+  color: var(--if-gold-light);
+}
+
+.if-heading {
+  font-size: var(--if-fs-h2);
+  margin-bottom: 1.1rem;
+  text-wrap: balance;
+}
+
+.if-lead {
+  font-size: var(--if-fs-md);
+  line-height: 1.7;
+  color: var(--if-text-muted);
+  max-width: 60ch;
+}
+
+/* Split section head: heading left, supporting copy right */
+.if-split-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem clamp(2rem, 1rem + 4vw, 6rem);
+  align-items: end;
+  padding-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  margin-bottom: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+  border-bottom: 1px solid var(--if-border);
+}
+
+.if-split-head .if-heading {
+  margin-bottom: 0;
+}
+
+.if-split-head .if-lead {
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .if-split-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+/* ---------- Inner page header (warm ivory band, matches the home hero) ---------- */
+.if-page-header {
+  position: relative;
+  background: var(--if-bg-alt);
+  color: var(--if-text);
+  border-bottom: 1px solid var(--if-border);
+  padding-block: clamp(3.25rem, 2.25rem + 4vw, 6rem) clamp(3rem, 2rem + 3.5vw, 5rem);
+  overflow: hidden;
+}
+
+.if-page-header::after {
+  /* single gold rule along the bottom edge */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(220px, 30%);
+  height: 3px;
+  background: var(--if-gold);
+}
+
+.if-page-header > .container {
+  position: relative;
+}
+
+.if-page-header .if-lead,
+.if-page-header p {
+  color: var(--if-on-dark);
+}
+
+.if-page-header .if-eyebrow {
+  color: var(--if-gold-light);
+}
+
+.if-page-title {
+  font-size: var(--if-fs-h1);
+  color: var(--if-brand-900);
+  margin-bottom: 1.1rem;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+/* ---------- Ruled list rows (replaces "icon + card" grids) ---------- */
+.if-rule-top {
+  border-top: 1px solid var(--if-border);
+}
+
+/* ---------- Line icon in a fine ring ---------- */
+.if-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--if-border-strong);
+  color: var(--if-brand-900);
+  font-size: var(--if-fs-lg);
+  background: var(--if-white);
+}
+
+.if-ring--gold {
+  border-color: var(--if-gold-ring);
+  color: var(--if-gold-ink);
+  background: transparent;
+}
+
+/* ---------- Text link with arrow ---------- */
+.if-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: var(--if-fs-ui);
+  color: var(--if-brand-900);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid var(--if-gold);
+  padding-bottom: 2px;
+  transition: color var(--if-dur) var(--if-ease), border-color var(--if-dur) var(--if-ease);
+}
+
+.if-link::after {
+  content: "\2192";
+  transition: transform var(--if-dur) var(--if-ease);
+}
+
+.if-link:hover {
+  color: var(--if-brand-600);
+  border-bottom-color: var(--if-brand-600);
+}
+
+.if-link:hover::after {
+  transform: translateX(3px);
+}
+
+/* ---------- Check list ---------- */
+.if-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.if-checklist li {
+  position: relative;
+  padding-left: 1.9rem;
+  margin-bottom: 0.75rem;
+  color: inherit;
+}
+
+.if-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.32em;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%2386601e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  border-radius: var(--if-radius);
+  font-size: var(--if-fs-sm);
+}
+
+/* ---------- Former dark surfaces, now light ivory ----------
+   These areas were burgundy; the owner asked for one light background
+   everywhere. Their "on-dark" colour roles are re-pointed to the
+   light-surface values so every text/icon inside stays AA. */
+.if-page-header,
+.if-section--navy,
+.utility-bar,
+.site-footer,
+.contact-office,
+.pricing-footer,
+.tax-help-panel,
+.service-page-main > .container > :first-child,
+.service-page-main .service-cta-card {
+  --if-on-dark: var(--if-text);
+  --if-on-dark-muted: var(--if-text-muted);
+  --if-on-dark-rule: var(--if-border-strong);
+  --if-on-dark-hairline: var(--if-rule-warm);
+  --if-gold-light: var(--if-gold-ink);
+}
+
+/* ---------- Toast region (live region, fixed under the header) ---------- */
+.if-toast-region {
+  position: fixed;
+  top: calc(var(--if-header-h) + 0.75rem);
+  right: 0;
+  padding: 0 1rem;
+  z-index: var(--if-z-toast);
+}
+
+@media (max-width: 575.98px) {
+  .if-toast-region {
+    top: auto;
+    bottom: 1rem;
+    left: 0;
+  }
+}
+
+/* ---------- Skip link ---------- */
+.if-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: var(--if-z-toast);
+  padding: 0.75rem 1.1rem;
+  background: var(--if-brand-900);
+  color: var(--if-white);
+  font-weight: 600;
+  border-radius: var(--if-radius-sm);
+  text-decoration: none;
+}
+
+.if-skip-link:focus {
+  top: 0.75rem;
+  color: var(--if-white);
+}
+
+main:focus {
+  outline: none;
+}
