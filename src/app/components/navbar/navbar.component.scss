@@ -453,7 +453,12 @@
     }
   }
 
+  /* must match the desktop hover selector's specificity, or hovering Services
+     (mouse, or sticky hover after a tap) applies translate(-50%) and shifts the
+     accordion half off-screen */
+  .has-mega.open .mega-panel,
   .has-mega:hover .mega-panel,
+  .has-mega:not(.hover-off):hover .mega-panel,
   .has-mega:focus-within .mega-panel {
     transform: none;
   }
