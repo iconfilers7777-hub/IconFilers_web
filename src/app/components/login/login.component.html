@@ -16,11 +16,11 @@
           <!-- reactive form -->
           <form [formGroup]="loginForm" (ngSubmit)="submit()" autocomplete="on" novalidate>
             <div class="mb-3 form-floating">
-              <input formControlName="email" type="text" class="form-control login-glow" id="loginEmail" placeholder="Email or Phone">
-              <label for="loginEmail"><i class="bi bi-person-circle me-1"></i> Email / Phone</label>
+              <input formControlName="email" type="email" class="form-control login-glow" id="loginEmail" placeholder="Email" autocomplete="email">
+              <label for="loginEmail"><i class="bi bi-person-circle me-1"></i> Email</label>
              <div *ngIf="f['email'].invalid && (f['email'].touched || f['email'].dirty)" class="invalid-feedback">
               
-                Email or phone is required.
+                Enter a valid email address.
               </div>
             </div>
 
@@ -52,16 +52,13 @@
     *ngIf="f['password'].invalid && (f['password'].touched || f['password'].dirty)"
     class="invalid-feedback"
   >
-    Password is required (min 6 chars).
+    Password is required.
   </div>
 </div>
 
 
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <div class="form-check">
-                <input formControlName="remember" class="form-check-input" type="checkbox" id="rememberLogin">
-                <label class="form-check-label small text-muted" for="rememberLogin">Remember me</label>
-              </div>
+              <span></span>
              <a
   href="javascript:void(0)"
   class="text-primary small fw-semibold login-link"
@@ -84,7 +81,7 @@
 
           <div class="text-center mt-4">
             <span class="text-muted small">New to Icon Tax?</span>
-            <a href="/register" class="fw-bold login-link ms-2">Create an Account</a>
+            <a routerLink="/register" class="fw-bold login-link ms-2">Create an Account</a>
           </div>
 
           <!-- INLINE VERIFIED INDICATOR (animated) -->

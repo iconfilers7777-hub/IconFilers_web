@@ -65,6 +65,8 @@ const routes: Routes = [
   { path: 'annual-reporting', component: AnnualReportingComponent },
   { path: 'llc-registration', component: LLCRegistrationComponent },
 
+  // Unknown URLs → home (previously a blank page + console error)
+  { path: '**', redirectTo: 'home' }
 ];
 
 @NgModule({
