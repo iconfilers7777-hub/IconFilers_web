@@ -24,6 +24,7 @@ export class RegisterComponent {
   isSubmitting = false;
   serverError: string | null = null;
   serverSuccess: string | null = null;
+  private toastTimer?: ReturnType<typeof setTimeout>;
 
   showPassword = false;
   showConfirmPassword = false;
@@ -72,6 +73,14 @@ export class RegisterComponent {
     };
   }
 
+  private autoHideToast(ms: number): void {
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      this.serverSuccess = null;
+      this.serverError = null;
+    }, ms);
+  }
+
   onSubmit(form: NgForm): void {
     if (form.invalid || !this.model.acceptTerms || this.passwordMismatch) {
       form.form.markAllAsTouched();
@@ -95,17 +104,15 @@ export class RegisterComponent {
     this.http.post(`${this.apiBaseUrl}/register`, payload).subscribe({
       next: () => {
         this.isSubmitting = false;
-        this.serverSuccess = 'Account created successfully. Please log in.';
+        this.serverSuccess = 'Account created successfully.';
         this.resetForm(form);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        setTimeout(() => (this.serverSuccess = null), 4000);
+        this.autoHideToast(6000);
       },
       error: (err) => {
         this.isSubmitting = false;
         this.serverError =
           err?.error?.message || 'Registration failed. Please try again.';
-        setTimeout(() => (this.serverError = null), 5000);
+        this.autoHideToast(6000);
       }
     });
   }
