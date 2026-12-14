@@ -2,9 +2,7 @@ import { Component, OnInit, AfterViewInit, ElementRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService, LoginRequest } from './auth.service';
 import { finalize } from 'rxjs/operators';
-
-// 🔥 INTERNAL DASHBOARD BASE URL
-const INTERNAL_BASE_URL = 'http://app.iconfilers.com/';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -36,9 +34,9 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      email: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(4)]],
-      remember: [false]
+      email: ['', [Validators.required, Validators.email]],
+      // No length rule on login: existing accounts may have shorter passwords
+      password: ['', Validators.required]
     });
 
     this.forgotForm = this.fb.group({
@@ -92,21 +90,21 @@ export class LoginComponent implements OnInit, AfterViewInit {
             return;
           }
 
-          const role = (res.user?.role || '').toLowerCase();
-          const rolePath =
-            role === 'admin' ? 'admin/dashboard' :
-            role === 'user' ? 'teams/dashboard' :
-            'client/dashboard';
-
-          const userEncoded = encodeURIComponent(JSON.stringify(res.user));
-
           this.showToast('Login successful', 'success');
 
-          window.location.href =
-            `${INTERNAL_BASE_URL}/${rolePath}?token=${res.token}&user=${userEncoded}`;
+          // Hand off to the dashboard app over HTTPS. The token goes in the URL *fragment* (#),
+          // which browsers never send to servers or in Referer headers. The app reads it on
+          // /login, stores the session, removes it from the address bar and opens the
+          // dashboard for the user's role (Admin / User=team / Client).
+          const hash = new URLSearchParams({
+            token: res.token,
+            user: JSON.stringify(res.user ?? {})
+          }).toString();
+
+          window.location.href = `${environment.appUrl}/login#${hash}`;
         },
-        error: () => {
-          this.showToast('Login failed', 'error');
+        error: (err) => {
+          this.showToast(err?.error?.message || 'Login failed', 'error');
         }
       });
   }

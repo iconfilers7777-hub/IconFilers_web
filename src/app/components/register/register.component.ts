@@ -1,15 +1,7 @@
 import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { NgForm } from '@angular/forms';
-
-interface RegisterRequest {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  phone: string;
-  role: string;
-}
+import { Router } from '@angular/router';
+import { AuthService, ClientSignUpRequest } from '../login/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -17,9 +9,6 @@ interface RegisterRequest {
   styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent {
-
-  // 🔐 API base (Auth only)
-  private apiBaseUrl = 'https://iconfilers.club/IconFilers/api/Auth';
 
   isSubmitting = false;
   serverError: string | null = null;
@@ -41,7 +30,7 @@ export class RegisterComponent {
     acceptTerms: false
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(private auth: AuthService, private router: Router) {}
 
   togglePassword(): void {
     this.showPassword = !this.showPassword;
@@ -87,26 +76,33 @@ export class RegisterComponent {
       return;
     }
 
-    // ✅ Payload exactly matching Swagger
-    const payload: RegisterRequest = {
+    // Website sign-ups are CLIENTS (Swagger ClientSignUpDTO)
+    const payload: ClientSignUpRequest = {
       firstName: this.model.firstName.trim(),
       lastName: this.model.lastName.trim(),
       email: this.model.email.trim(),
       password: this.model.password,
-      phone: this.model.phoneNumber.trim(),
-      role: 'User'
+      phoneNumber: this.model.phoneNumber.trim(),
+      alternatePhoneNumber: (this.model.alternatePhoneNumber || '').trim(),
+      role: 'Client'
     };
 
     this.isSubmitting = true;
     this.serverError = null;
     this.serverSuccess = null;
 
-    this.http.post(`${this.apiBaseUrl}/register`, payload).subscribe({
+    this.auth.signupClient(payload).subscribe({
       next: () => {
         this.isSubmitting = false;
-        this.serverSuccess = 'Account created successfully.';
+        this.serverSuccess = 'Account created successfully. Taking you to Sign In…';
         this.resetForm(form);
-        this.autoHideToast(6000);
+
+        // Continue to the login page
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => {
+          this.serverSuccess = null;
+          this.router.navigate(['/login']);
+        }, 2000);
       },
       error: (err) => {
         this.isSubmitting = false;

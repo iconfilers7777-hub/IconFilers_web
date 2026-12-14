@@ -143,7 +143,7 @@
 </div>
 
 
-              <!-- PHONE (US +1XXXXXXXXXX) -->
+              <!-- PHONE (10 digits) -->
               <div class="col-md-6">
                 <div class="form-floating">
                   <input
@@ -165,7 +165,7 @@
                 >
                   <div *ngIf="phoneNumber.errors?.['required']">Phone number is required.</div>
                   <div *ngIf="phoneNumber.errors?.['pattern']">
-                    Enter a valid US number in format +1XXXXXXXXXX.
+                    Enter a valid 10-digit phone number (digits only).
                   </div>
                 </div>
               </div>
@@ -194,7 +194,7 @@
                   class="text-danger small mt-1"
                 >
                   <div *ngIf="alternatePhoneNumber.errors?.['pattern']">
-                    Enter a valid US number in format +1XXXXXXXXXX.
+                    Enter a valid 10-digit phone number (digits only).
                   </div>
                 </div>
               </div>
