@@ -123,45 +123,6 @@
   font-size: var(--if-fs-ui);
 }
 
-/* ---------- Toast ---------- */
-.app-toast {
-  min-width: 260px;
-  max-width: 360px;
-  background: var(--if-white);
-  border: 1px solid var(--if-border);
-  border-left: 4px solid var(--if-success);
-  border-radius: var(--if-radius);
-  box-shadow: var(--if-shadow-lg);
-  padding: 0.9rem 1.1rem;
-  font-size: var(--if-fs-sm);
-  color: var(--if-text);
-}
-
-.app-toast.toast-error {
-  border-left-color: var(--if-danger);
-}
-
-.toast-content strong {
-  display: block;
-  color: var(--if-brand-900);
-  margin-bottom: 0.15rem;
-}
-
-.toast-slide {
-  animation: toastIn 240ms var(--if-ease);
-}
-
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ---------- Reset password modal ---------- */
 .modal-backdrop-custom {
   position: fixed;

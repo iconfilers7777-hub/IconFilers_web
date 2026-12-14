@@ -244,7 +244,8 @@
   </div>
   <!-- Toast (fixed top-right; bottom on phones) -->
   <div class="if-toast-region" role="status" aria-live="polite" aria-atomic="true">
-    <div *ngIf="serverSuccess" class="app-toast toast-slide toast-success">
+    <div *ngIf="serverSuccess" class="app-toast toast-success">
+      <span class="toast-icon"><app-icon name="check"></app-icon></span>
       <div class="toast-content">
         <strong>Success</strong>
         <div class="toast-message">
@@ -255,7 +256,8 @@
       <button type="button" class="btn-close" aria-label="Close" (click)="serverSuccess = null"></button>
     </div>
 
-    <div *ngIf="serverError" class="app-toast toast-slide toast-error" role="alert">
+    <div *ngIf="serverError" class="app-toast toast-error" role="alert">
+      <span class="toast-icon"><app-icon name="info"></app-icon></span>
       <div class="toast-content">
         <strong>Error</strong>
         <div class="toast-message">{{ serverError }}</div>

@@ -341,24 +341,6 @@
   }
 }
 
-/* =============== TOAST =============== */
-
-.global-toast-wrapper {
-  position: fixed !important;
-  top: 10px !important;
-  right: 10px !important;
-  z-index: 999999999 !important;
-  pointer-events: none;
-}
-
-.global-toast-wrapper .toast {
-  pointer-events: auto;
-  min-width: 250px;
-  max-width: 350px;
-  border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-}
-
 /* =============== SCROLL REVEAL ANIMATIONS =============== */
 
 .reveal-on-scroll {
